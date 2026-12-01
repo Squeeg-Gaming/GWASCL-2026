@@ -168,8 +168,10 @@ export async function fetchWhichLeaderboard() {
   }
 }
 
-export async function fetchLeaderboard() {
-  const list = await fetchList();
+export async function fetchLeaderboard(list) {
+  if (list === undefined) {
+    list = await fetchList();
+  }
 
   const scoreMap = {};
 

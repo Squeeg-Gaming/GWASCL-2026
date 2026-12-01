@@ -109,8 +109,8 @@ export default {
         },
     },
     async mounted() {
-        const [leaderboard, err] = await fetchLeaderboard();
         this.list = await fetchList();
+        const [leaderboard, err] = await fetchLeaderboard(this.list);
         this.leaderboard = leaderboard;
         this.err = err;
         // Hide loading spinner
