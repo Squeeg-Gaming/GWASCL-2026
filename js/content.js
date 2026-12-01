@@ -8,6 +8,8 @@ import { round, score } from './score.js';
 
 const dir = '/data';
 
+const listCache = new Map();
+
 export async function fetchList() {
   let params = new URLSearchParams(document.location.search);
 
@@ -29,6 +31,26 @@ export async function fetchList() {
 
   console.log(listFileName);
 
+  if (listCache.has(listFileName)) {
+    return listCache.get(listFileName);
+  }
+
+  const listPromise = loadList(listFileName);
+  listCache.set(listFileName, listPromise);
+
+  try {
+    const list = await listPromise;
+    if (!list || list.some(([, error]) => error)) {
+      listCache.delete(listFileName);
+    }
+    return list;
+  } catch (error) {
+    listCache.delete(listFileName);
+    throw error;
+  }
+}
+
+async function loadList(listFileName) {
   const listResult = await fetch(`${dir}/${listFileName}.json`);
 
   try {
