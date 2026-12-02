@@ -65,7 +65,7 @@ async function loadList(listFileName) {
     return await Promise.all(
       list.map(async (path, rank) => {
         try {
-          const levelResult = await fetch(`${dir}/${path}.json`);
+          const levelResult = await fetch(`${dir}/${encodeURIComponent(path)}.json`);
           if (!levelResult.ok) {
             throw new Error(`Request failed with status ${levelResult.status}.`);
           }
