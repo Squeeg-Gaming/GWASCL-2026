@@ -49,7 +49,12 @@
         "name": "WallyBoom2010",
         "link": "https://scratch.mit.edu/users/Wallyboom2010/"
     },
-        {
+    {
+        "role": "admin",
+        "name": "Copsstartkissingmyhotmouth",
+        "link": "https://greywentafk.fandom.com/wiki/Copsstartkissingmyhotmouth"
+    },
+    {
         "role": "admin",
         "name": "CashMonkey78",
         "link": "https://www.youtube.com/channel/UCdxVmzI4_agAA4BJtGbl68A"
@@ -91,8 +96,13 @@
     },
     {
         "role": "helper",
-        "name": "AstroGuy",
-        "link": "https://www.youtube.com/@astroguy7456"
+        "name": "Util",
+        "link": "https://www.youtube.com/@youtil_tungtung"
+    },
+    {
+        "role": "helper",
+        "name": "wSellout",
+        "link": ""
     },
     {
         "role": "helper",
@@ -101,8 +111,8 @@
     },
     {
         "role": "helper",
-        "name": "Hypersonic_Time",
-        "link": "https://scratch.mit.edu/users/hypersonic_time/"
+        "name": "Zod",
+        "link": ""
     },
     {
         "role": "helper",
@@ -128,6 +138,11 @@
         "role": "helper",
         "name": "evnado",
         "link": "https://www.youtube.com/@evnad0"
+    },
+    {
+        "role": "helper",
+        "name": "soapie",
+        "link": ""
     },
     {
         "role": "helper",
