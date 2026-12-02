@@ -1,0 +1,24 @@
+{
+    "id": 116414329,
+    "name": "Fre Shavakado (LIP)",
+    "author": "MeowPau",
+    "creators": ["MeowPau"],
+    "verifier": "tFluffy",
+    "verification": "https://youtu.be/8b4U9UmXhTA",
+    "percentToQualify": 100,
+    "password": "Lip Spam/60FPS",
+    "records": [
+                                                                       {
+            "user": "GdMirror",
+            "link": "https://youtu.be/-6b_MuWkhoc?si=aH61gy43cySD8WKz",
+            "percent": 100,
+            "hz": 60
+        },
+                                                                                                {
+            "user": "G1rcy",
+            "link": "https://youtu.be/n2R5lMeNDIM?is=prYE6mIj1-pxJfak",
+            "percent": 100,
+            "hz": 60
+        }
+    ]
+}
