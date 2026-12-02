@@ -1,0 +1,41 @@
+{
+    "id": 127151705,
+    "name": "Pal Perfected (LIP)",
+    "author": "squeeggd",
+    "creators": ["JeDoesStuff, squeeggd"],
+    "verifier": "ClawBuckle",
+    "verification": "https://youtu.be/WI7b9-Fy7m0",
+    "percentToQualify": 100,
+    "password": "Lip Spam/60FPS",
+    "records": [
+        {
+            "user": "Angopr",
+            "link": "https://youtu.be/SyTBDbDgDPM?si=EZv00Ka2pr1AzIDs",
+            "percent": 100,
+            "hz": 60
+        },
+                                                                     {
+            "user": "tFluffy",
+            "link": "https://discord.com/channels/1430372330252664965/1463186280715391090/1474949487196635217",
+            "percent": 100,
+            "hz": 60
+        },
+                              {
+            "user": "Dan",
+            "percent": 100,
+            "hz": 60
+        },
+                                                                       {
+            "user": "GdMirror",
+            "link": "https://youtu.be/-6b_MuWkhoc?si=aH61gy43cySD8WKz",
+            "percent": 100,
+            "hz": "russia"
+        },
+                                                                                                                              {
+            "user": "G1rcy",
+            "link": "https://www.youtube.com/watch?v=I6eTgz_GIL4",
+            "percent": 100,
+            "hz": 60
+        }
+    ]
+}
