@@ -32,7 +32,7 @@ export default {
                                     <p v-else class="type-label-lg">Legacy</p>
                                 </td>
                                 <td class="level" :class="{ 'active': selected === item.originalIndex, 'error': !item.level }">
-                                    <button id="levelThumbnailReal" @click="selected = item.originalIndex" style="background-color: rgb(255 0 0 / 0); width: 90%; margin: 0.5em;" :style="item.level ? getLevelThumbnail(item.originalIndex, list) : {}" :class="{ 'active': selected === item.originalIndex, 'error': !item.level }">
+                                    <button id="levelThumbnailReal" :disabled="!item.level" @click="selected = item.originalIndex" style="background-color: rgb(255 0 0 / 0); width: 90%; margin: 0.5em;" :style="item.level ? getLevelThumbnail(item.originalIndex, list) : {}" :class="{ 'active': selected === item.originalIndex, 'error': !item.level }">
                                         <span class="type-label-lg
                                         ">{{ item.level?.name || \`Error (\${item.err}.json)\` }}</span>
                                         <span class="type-label-sm">Verified by {{ item.level?.verifier }}</span>
@@ -99,7 +99,7 @@ export default {
                     <h2>Welcome to the Spam Challenge List!</h2>
                     <p>Click the levels on the left side to see information about them!</p>
                     <p>For more information about the submission rules check the right side!</p>
-                    <button class="btn" @click="selected = Math.ceil(Math.random() * list.length)">
+                    <button class="btn" @click="selectRandomLevel()">
                     	<span class="type-label-lg">I'm feeling lucky</span>
 					</button>
                     <h2>Filter levels:</h2>
@@ -120,6 +120,14 @@ export default {
                            </label>
                        <label style="cursor: pointer;">
                          <input type="radio" name="method" value="Rake" v-model="engineSelected"> Rake
+                           </label>
+                       </div>
+                       <button class="btn" type="button" @click="showMoreFilters = !showMoreFilters">
+                           {{ showMoreFilters ? 'Hide More Filters' : 'Show More Filters' }}
+                       </button>
+                       <div v-if="showMoreFilters" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                           <label v-for="method in additionalSpamMethods" :key="method" style="cursor: pointer;">
+                               <input type="radio" name="method" :value="method" v-model="engineSelected"> {{ method }}
                            </label>
                        </div>
  
@@ -218,6 +226,7 @@ export default {
         fpsAsked: getFpsSelect(),
         engineSelected: "All",
         fpsSelected: "",
+        showMoreFilters: false,
 		grat: "../assets/levels/",
         fileFormat: "h",
         sdhfkjsdbhfkjs: "assets/levels/B R A I N S P A C E.png",
@@ -230,35 +239,75 @@ export default {
         store,
     }),
     computed: {
+        additionalSpamMethods() {
+            const existing = new Set([
+                "alternating",
+                "jitter",
+                "ludwig",
+                "altjitter",
+                "alterjitter",
+                "rake",
+            ]);
+            const settingOrValue = /(?:fps|cps|cbf|no rt|actuation|mouse|free to copy)/i;
+            const numericValue = /^\d+(?:\.\d+)?(?:\s*(?:hz|fps|cps))?$/i;
+            const metadata = /^(?:a(?: -.*)?|n|no|not copyable|solo|uncapped)$/i;
+            const found = new Map();
+
+            for (const entry of this.list || []) {
+                const level = entry?.[0];
+                if (!level || typeof level.password !== "string") continue;
+
+                for (const rawMethod of level.password.split("/")) {
+                    const method = rawMethod.trim();
+                    const key = method.toLowerCase();
+                    if (
+                        !method ||
+                        settingOrValue.test(method) ||
+                        numericValue.test(method) ||
+                        metadata.test(method) ||
+                        existing.has(key)
+                    ) continue;
+                    if (!found.has(key)) found.set(key, method);
+                }
+            }
+
+            return [...found.values()].sort((a, b) =>
+                a.localeCompare(b, undefined, { sensitivity: "base" })
+            );
+        },
         getDemonDifficulty() {
             if (this.selected == null) {
-            	return 0;
+                return 0;
             } else {
-                if (this.list[this.selected][0].demonDifficulty == "Iraq Demon") {
+                const level = this.list[this.selected]?.[0];
+                if (!level) {
+                    return 0;
+                }
+                if (level.demonDifficulty == "Iraq Demon") {
                     this.fileFormat = '.svg';
                 } else {
                     this.fileFormat = '.png';
                 }
-                if (this.list[this.selected][0].demonDifficulty == "PETA Demon") {
+                if (level.demonDifficulty == "PETA Demon") {
                     return "https://www.peta.org/wp-content/themes/peta/src/assets/images/svgs/peta-logo.svg";
-                } else if (this.list[this.selected][0].demonDifficulty == "Poopy Demon") {
+                } else if (level.demonDifficulty == "Poopy Demon") {
                     return "https://raw.githubusercontent.com/twitter/twemoji/a6f943b958d94b2b82f886aa540b915d9a694a75/assets/svg/1f4a9.svg";
-                } else if (this.list[this.selected][0].demonDifficulty == "love Demon") {
+                } else if (level.demonDifficulty == "love Demon") {
                     return "https://upload.wikimedia.org/wikipedia/commons/c/c8/Twemoji15.0.2_1fa77.svg";
-                } else if (this.list[this.selected][0].demonDifficulty == "Top 14 Very Hard Timing Map Very Demon") {
+                } else if (level.demonDifficulty == "Top 14 Very Hard Timing Map Very Demon") {
                     return "https://media.tenor.com/ejuK2N9toPMAAAAe/gd-geometry-dash.png";
-                } else if (this.list[this.selected][0].name == "Lucid Dreaming") {
+                } else if (level.name == "Lucid Dreaming") {
                     return "https://upload.wikimedia.org/wikipedia/commons/7/72/Twemoji_1f634.svg";
                 }
                 // Playstation Vita credit: https://image.ceneostatic.pl/data/products/13107195/i-sony-playstation-vita-wifi.jpg can we even use this legally idk don't sue
-                return encodeURI(`assets/difficulties/${this.list[this.selected][0].demonDifficulty}${this.fileFormat}`);
+                return encodeURI(`assets/difficulties/${level.demonDifficulty}${this.fileFormat}`);
             }
         },
         level() {
             if (this.selected == null) {
-            	return 0;
+                return 0;
             } else {
-                return this.list[this.selected][0];
+                return this.list[this.selected]?.[0] || null;
             }
         },
         originalListWithIndex() {
@@ -282,7 +331,9 @@ export default {
             (item.level?.password || '')
                 .split('/')
                 .map(s => s.trim())
-                .some(pwd => engineFilter.includes(pwd))
+                .some(pwd => engineFilter.some(filter =>
+                    pwd.toLowerCase() === String(filter).toLowerCase()
+                ))
         );
     }
     if (this.fpsAsked && this.fpsAsked.trim() !== "") {
@@ -333,12 +384,7 @@ export default {
     watch: {
         filteredListDisplay: {
             handler(newList) {
-                if (newList.length > 0) {
-                    const currentSelectionInNewList = newList.find(item => item.originalIndex === this.selected);
-                    if (!currentSelectionInNewList) {
-                        this.selected = newList[0].originalIndex;
-                    }
-                } else {
+                if (newList.length === 0) {
                     this.selected = null;
                 }
             },
@@ -354,7 +400,10 @@ export default {
                     "Failed to load list. Retry in a few minutes or notify list staff.",
                 ];
             } else {
-                this.selected = await getSelectSelect(this.list);
+                const requestedSelection = await getSelectSelect(this.list);
+                this.selected = this.list[requestedSelection]?.[0]
+                    ? requestedSelection
+                    : null;
                 this.errors.push(
                     ...this.list
                         .filter(([_, err]) => err)
@@ -375,6 +424,14 @@ export default {
         }
     },
     methods: {
+    selectRandomLevel() {
+        const availableIndices = (this.list || [])
+            .map(([level], index) => level ? index : -1)
+            .filter(index => index !== -1);
+        this.selected = availableIndices.length
+            ? availableIndices[Math.floor(Math.random() * availableIndices.length)]
+            : null;
+    },
     applyFilters() {
         this.engineAsked = this.engineSelected;
         this.fpsAsked = this.fpsSelected.trim() || null;

@@ -30,7 +30,7 @@ async function getAPI(username) {
         }
     }
 export function getLevelThumbnail(levelPos, list) {
-            if (list == undefined || levelPos == undefined) {
+            if (list == undefined || levelPos == undefined || !list[levelPos]?.[0]) {
                 return 0;
             } else {
                 console.log("The List:");

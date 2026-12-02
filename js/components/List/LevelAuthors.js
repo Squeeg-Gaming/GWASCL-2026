@@ -5,7 +5,7 @@ export default {
             required: true,
         },
         creators: {
-            type: Array,
+            type: [Array, String],
             required: true,
         },
         verifier: {
@@ -21,7 +21,7 @@ export default {
                     <span>{{ author }}</span>
                 </p>
             </template>
-            <template v-else-if="creators.length === 0">
+            <template v-else-if="normalizedCreators.length === 0">
                 <div class="type-title-sm">Creator</div>
                 <p class="type-body">
                     <span>{{ author }}</span>
@@ -34,9 +34,9 @@ export default {
             <template v-else>
                 <div class="type-title-sm">Creators</div>
                 <p class="type-body">
-                    <template v-for="(creator, index) in creators" :key="\`creator-\$\{creator\}\`">
+                    <template v-for="(creator, index) in normalizedCreators" :key="\`creator-\$\{creator\}\`">
                         <span >{{ creator }}</span
-                        ><span v-if="index < creators.length - 1">, </span>
+                        ><span v-if="index < normalizedCreators.length - 1">, </span>
                     </template>
                 </p>
                 <div class="type-title-sm">Verifier</div>
@@ -52,8 +52,14 @@ export default {
     `,
 
     computed: {
+        normalizedCreators() {
+            if (Array.isArray(this.creators)) {
+                return this.creators;
+            }
+            return this.creators ? [this.creators] : [];
+        },
         selfVerified() {
-            return this.author === this.verifier && this.creators.length === 0;
+            return this.author === this.verifier && this.normalizedCreators.length === 0;
         },
     },
 };

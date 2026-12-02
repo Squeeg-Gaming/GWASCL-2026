@@ -72,15 +72,21 @@ async function loadList(listFileName) {
 
           const level = await levelResult.json();
 
+          if (!level || typeof level !== "object" || Array.isArray(level)) {
+            throw new Error("Level data is not an object.");
+          }
+
           return [
             {
               ...level,
 
               path,
 
-              records: level.records.sort(
-                (a, b) => b.percent - a.percent,
-              ),
+              records: Array.isArray(level.records)
+                ? level.records
+                    .filter((record) => record && typeof record === "object")
+                    .sort((a, b) => (Number(b.percent) || 0) - (Number(a.percent) || 0))
+                : [],
             },
 
             null,
@@ -138,10 +144,12 @@ export async function fetchPacks() {
 export async function fetchEditors() {
   try {
     const editorsResults = await fetch(`${dir}/_editors.json`);
+    if (!editorsResults.ok) {
+      throw new Error(`Request failed with status ${editorsResults.status}.`);
+    }
 
     const editors = await editorsResults.json();
-
-    return editors;
+    return Array.isArray(editors) ? editors : null;
   } catch {
     return null;
   }

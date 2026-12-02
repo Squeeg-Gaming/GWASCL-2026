@@ -1,7 +1,17 @@
 import routes from './routes.js';
+
+function readBooleanPreference(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return typeof value === "boolean" ? value : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
 export const store = Vue.reactive({
-    dark: JSON.parse(localStorage.getItem('dark')) ?? true,
-    darker: JSON.parse(localStorage.getItem('darker')) ?? false,
+    dark: readBooleanPreference('dark', true),
+    darker: readBooleanPreference('darker', false),
     toggleDark() {
         if (this.dark == true && this.darker == false) {
             this.darker = true;
