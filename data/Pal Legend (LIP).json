@@ -1,0 +1,42 @@
+{
+    "id": 115636386,
+    "name": "Pal Legend (LIP)",
+    "author": "JeDoesStuff",
+    "creators": ["JeDoesStuff"],
+    "verifier": "ClawBuckle",
+    "verification": "https://youtu.be/PYz7tZUXTJw",
+    "percentToQualify": 100,
+    "password": "Lip Spam/60FPS",
+    "records": [
+        {
+            "user": "Angopr",
+            "link": "https://youtu.be/SyTBDbDgDPM?si=EZv00Ka2pr1AzIDs",
+            "percent": 100,
+            "hz": 60
+        },
+                                {
+            "user": "Dan",
+            "link": "https://discord.com/channels/1430372330252664965/1463186280715391090/1469108725372420258",
+            "percent": 100,
+            "hz": 60
+        },
+                                                                                {
+            "user": "GdMirror",
+            "link": "https://discord.com/channels/1430372330252664965/1463186280715391090/1470900568967872582",
+            "percent": 100,
+            "hz": 60
+        },
+                                                              {
+            "user": "tFluffy",
+            "link": "https://discord.com/channels/1430372330252664965/1463186280715391090/1474899505630548111",
+            "percent": 100,
+            "hz": 60
+        },
+                                                                                                                              {
+            "user": "G1rcy",
+            "link": "https://www.youtube.com/watch?v=I6eTgz_GIL4",
+            "percent": 100,
+            "hz": 60
+        }
+    ]
+}
