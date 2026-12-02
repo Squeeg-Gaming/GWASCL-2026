@@ -1,7 +1,7 @@
 import { store } from "../main.js";
-import { embed, getEngineSelect, getSelectSelect, doStuff, getThumbnailImage, incVisits, getYoutubeIdFromUrl, getLevelThumbnail, listLevelNameFilter, getFpsSelect } from "../util.js";
+import { embed, getEngineSelect, doStuff, getThumbnailImage, incVisits, getYoutubeIdFromUrl, getLevelThumbnail, listLevelNameFilter, getFpsSelect } from "../util.js";
 import { score } from "../score.js";
-import { fetchEditors, fetchList } from "../content.js";
+import { fetchEditors, fetchListPage } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
@@ -44,6 +44,14 @@ export default {
 					<br>
                     No levels found matching your search.
                 </p>
+                <button
+                    v-if="list && list.length < totalLevels"
+                    class="btn"
+                    :disabled="loadingMore"
+                    @click="loadMore()"
+                >
+                    {{ loadingMore ? 'Loading...' : 'Show More (' + Math.min(500, totalLevels - list.length) + ')' }}
+                </button>
             </div>
             <div class="level-container">
 			<a v-if="level" @click="selected = null">back</a>
@@ -219,8 +227,10 @@ export default {
     `,
     data: () => ({
         list: [],
+        totalLevels: 0,
         editors: [],
         loading: true,
+        loadingMore: false,
         selected: null,
         engineAsked: getEngineSelect(),
         fpsAsked: getFpsSelect(),
@@ -392,26 +402,38 @@ export default {
     },
     async mounted() {
         try {
-            this.list = await fetchList();
-            this.editors = await fetchEditors();
+            const [firstPage, editors] = await Promise.all([
+                fetchListPage(0),
+                fetchEditors(),
+            ]);
+            this.list = firstPage.list;
+            this.totalLevels = firstPage.total;
+            this.editors = editors;
 
-            if (!this.list) {
-                this.errors = [
-                    "Failed to load list. Retry in a few minutes or notify list staff.",
-                ];
-            } else {
-                const requestedSelection = await getSelectSelect(this.list);
-                this.selected = this.list[requestedSelection]?.[0]
-                    ? requestedSelection
-                    : null;
-                this.errors.push(
-                    ...this.list
-                        .filter(([_, err]) => err)
-                        .map(([_, err]) => `Failed to load level. (${err}.json)`)
-                );
-                if (!this.editors) {
-                    this.errors.push("Failed to load list editors.");
+            this.errors.push(
+                ...this.list
+                    .filter(([_, err]) => err)
+                    .map(([_, err]) => `Failed to load level. (${err}.json)`)
+            );
+            if (!this.editors) {
+                this.errors.push("Failed to load list editors.");
+            }
+
+            const selectedRank = Number(
+                new URLSearchParams(document.location.search).get("selected")
+            );
+            const requestedIndex = selectedRank - 1;
+            if (
+                Number.isInteger(selectedRank) &&
+                selectedRank >= 1 &&
+                selectedRank <= this.totalLevels
+            ) {
+                while (this.list.length <= requestedIndex) {
+                    if (!(await this.loadMore())) break;
                 }
+                this.selected = this.list[requestedIndex]?.[0]
+                    ? requestedIndex
+                    : null;
             }
         } catch (error) {
             console.error("Failed to initialize list page.", error);
@@ -424,6 +446,30 @@ export default {
         }
     },
     methods: {
+    async loadMore() {
+        if (this.loadingMore || this.list.length >= this.totalLevels) {
+            return false;
+        }
+
+        this.loadingMore = true;
+        try {
+            const page = await fetchListPage(this.list.length);
+            this.list.push(...page.list);
+            this.totalLevels = page.total;
+            this.errors.push(
+                ...page.list
+                    .filter(([_, err]) => err)
+                    .map(([_, err]) => `Failed to load level. (${err}.json)`)
+            );
+            return true;
+        } catch (error) {
+            console.error("Failed to load more levels.", error);
+            this.errors.push("Failed to load more levels. Please try again.");
+            return false;
+        } finally {
+            this.loadingMore = false;
+        }
+    },
     selectRandomLevel() {
         const availableIndices = (this.list || [])
             .map(([level], index) => level ? index : -1)

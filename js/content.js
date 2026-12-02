@@ -8,16 +8,15 @@ import { round, score } from './score.js';
 
 const dir = '/data';
 
+const levelLoadConcurrency = 8;
+const levelLoadAttempts = 3;
 const listCache = new Map();
+const listPathsCache = new Map();
 
-export async function fetchList() {
+function getListFileName() {
   let params = new URLSearchParams(document.location.search);
-
   let whichList = params.get("list");
-
   let listFileName = "_list";
-
-  console.log(whichList);
 
   if (whichList != null) {
     if (whichList == "challenge") {
@@ -29,8 +28,49 @@ export async function fetchList() {
     }
   }
 
-  console.log(listFileName);
+  return listFileName;
+}
 
+async function getListPaths(listFileName) {
+  if (!listPathsCache.has(listFileName)) {
+    const pathsPromise = (async () => {
+      const listResult = await fetch(`${dir}/${listFileName}.json`);
+      if (!listResult.ok) {
+        throw new Error(`Request failed with status ${listResult.status}.`);
+      }
+
+      const paths = await listResult.json();
+      if (!Array.isArray(paths)) {
+        throw new Error("List data is not an array.");
+      }
+
+      return paths;
+    })();
+
+    listPathsCache.set(listFileName, pathsPromise);
+  }
+
+  try {
+    return await listPathsCache.get(listFileName);
+  } catch (error) {
+    listPathsCache.delete(listFileName);
+    throw error;
+  }
+}
+
+export async function fetchListPage(offset, limit = 500) {
+  const listFileName = getListFileName();
+  const paths = await getListPaths(listFileName);
+  const pagePaths = paths.slice(offset, offset + limit);
+
+  return {
+    list: await loadListEntries(pagePaths, offset),
+    total: paths.length,
+  };
+}
+
+export async function fetchList() {
+  const listFileName = getListFileName();
   if (listCache.has(listFileName)) {
     return listCache.get(listFileName);
   }
@@ -52,57 +92,100 @@ export async function fetchList() {
 
 async function loadList(listFileName) {
   try {
-    const listResult = await fetch(`${dir}/${listFileName}.json`);
-    if (!listResult.ok) {
-      throw new Error(`Request failed with status ${listResult.status}.`);
-    }
-
-    const list = await listResult.json();
-    if (!Array.isArray(list)) {
-      throw new Error("List data is not an array.");
-    }
-
-    return await Promise.all(
-      list.map(async (path, rank) => {
-        try {
-          const levelResult = await fetch(`${dir}/${encodeURIComponent(path)}.json`);
-          if (!levelResult.ok) {
-            throw new Error(`Request failed with status ${levelResult.status}.`);
-          }
-
-          const level = await levelResult.json();
-
-          if (!level || typeof level !== "object" || Array.isArray(level)) {
-            throw new Error("Level data is not an object.");
-          }
-
-          return [
-            {
-              ...level,
-
-              path,
-
-              records: Array.isArray(level.records)
-                ? level.records
-                    .filter((record) => record && typeof record === "object")
-                    .sort((a, b) => (Number(b.percent) || 0) - (Number(a.percent) || 0))
-                : [],
-            },
-
-            null,
-          ];
-        } catch (error) {
-          console.error(`Failed to load level #${rank + 1} ${path}.`, error);
-
-          return [null, path];
-        }
-      }),
-    );
+    const paths = await getListPaths(listFileName);
+    return await loadListEntries(paths, 0);
   } catch (error) {
     console.error(`Failed to load list.`, error);
 
     return null;
   }
+}
+
+async function loadListEntries(paths, offset) {
+  const entries = new Array(paths.length);
+  let nextIndex = 0;
+
+  const workers = Array.from(
+    { length: Math.min(levelLoadConcurrency, paths.length) },
+    async () => {
+      while (nextIndex < paths.length) {
+        const index = nextIndex++;
+        entries[index] = await loadListEntry(paths[index], offset + index);
+      }
+    },
+  );
+
+  await Promise.all(workers);
+  return entries;
+}
+
+async function loadListEntry(path, rank) {
+  let lastError;
+
+  for (let attempt = 0; attempt < levelLoadAttempts; attempt++) {
+    let levelResult;
+    try {
+      levelResult = await fetch(`${dir}/${encodeURIComponent(path)}.json`);
+    } catch (error) {
+      lastError = error;
+      if (attempt < levelLoadAttempts - 1) {
+        await waitForLevelRetry(attempt);
+      }
+      continue;
+    }
+
+    if (!levelResult.ok) {
+      lastError = new Error(`Request failed with status ${levelResult.status}.`);
+      if (
+        (levelResult.status === 429 || levelResult.status >= 500) &&
+        attempt < levelLoadAttempts - 1
+      ) {
+        await waitForLevelRetry(attempt);
+        continue;
+      }
+      break;
+    }
+
+    let level;
+    try {
+      level = await levelResult.json();
+    } catch (error) {
+      lastError = error;
+      if (attempt < levelLoadAttempts - 1) {
+        await waitForLevelRetry(attempt);
+        continue;
+      }
+      break;
+    }
+
+    if (!level || typeof level !== "object" || Array.isArray(level)) {
+      lastError = new Error("Level data is not an object.");
+      break;
+    }
+
+    return [
+      {
+        ...level,
+
+        path,
+
+        records: Array.isArray(level.records)
+          ? level.records
+              .filter((record) => record && typeof record === "object")
+              .sort((a, b) => (Number(b.percent) || 0) - (Number(a.percent) || 0))
+          : [],
+      },
+
+      null,
+    ];
+  }
+
+  console.error(`Failed to load level #${rank + 1} ${path}.`, lastError);
+  return [null, path];
+}
+
+function waitForLevelRetry(attempt) {
+  return new Promise((resolve) => setTimeout(resolve, 250 * 2 ** attempt));
 }
 
 export async function fetchPacks() {
