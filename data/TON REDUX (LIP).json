@@ -1,0 +1,18 @@
+{
+    "id": 94816096,
+    "name": "TON REDUX (LIP)",
+    "author": "aelzfr",
+    "creators": ["aelzfr"],
+    "verifier": "Dan",
+    "verification": "https://youtu.be/Qc-PLSs-zTo",
+    "percentToQualify": 100,
+    "password": "Lip Spam/60FPS",
+    "records": [
+                                                                                                {
+            "user": "G1rcy",
+            "link": "https://youtu.be/n2R5lMeNDIM?is=prYE6mIj1-pxJfak",
+            "percent": 100,
+            "hz": 60
+        }
+    ]
+}
