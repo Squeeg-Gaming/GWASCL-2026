@@ -1,0 +1,18 @@
+{
+    "id": 75636850,
+    "name": "Naucalpan (LIP CBS)",
+    "author": "Bleco327",
+    "creators": ["Bleco327"],
+    "verifier": "ClawBuckle",
+    "verification": "https://youtu.be/MqmxqH0l1T8",
+    "percentToQualify": 100,
+    "password": "Lip Spam/CBS",
+    "records": [
+                                                                                       {
+            "user": "Angopr",
+            "link": "https://youtu.be/JLyqq10P-ng?si=FTMT5KZ9puv1qm36",
+            "percent": 100,
+            "hz": "cbs"
+        }
+    ]
+}
