@@ -51,16 +51,25 @@ export async function fetchList() {
 }
 
 async function loadList(listFileName) {
-  const listResult = await fetch(`${dir}/${listFileName}.json`);
-
   try {
+    const listResult = await fetch(`${dir}/${listFileName}.json`);
+    if (!listResult.ok) {
+      throw new Error(`Request failed with status ${listResult.status}.`);
+    }
+
     const list = await listResult.json();
+    if (!Array.isArray(list)) {
+      throw new Error("List data is not an array.");
+    }
 
     return await Promise.all(
       list.map(async (path, rank) => {
-        const levelResult = await fetch(`${dir}/${path}.json`);
-
         try {
+          const levelResult = await fetch(`${dir}/${path}.json`);
+          if (!levelResult.ok) {
+            throw new Error(`Request failed with status ${levelResult.status}.`);
+          }
+
           const level = await levelResult.json();
 
           return [
@@ -76,15 +85,15 @@ async function loadList(listFileName) {
 
             null,
           ];
-        } catch {
-          console.error(`Failed to load level #${rank + 1} ${path}.`);
+        } catch (error) {
+          console.error(`Failed to load level #${rank + 1} ${path}.`, error);
 
           return [null, path];
         }
       }),
     );
-  } catch {
-    console.error(`Failed to load list.`);
+  } catch (error) {
+    console.error(`Failed to load list.`, error);
 
     return null;
   }

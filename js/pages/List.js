@@ -1,7 +1,7 @@
 import { store } from "../main.js";
 import { embed, getEngineSelect, getSelectSelect, doStuff, getThumbnailImage, incVisits, getYoutubeIdFromUrl, getLevelThumbnail, listLevelNameFilter, getFpsSelect } from "../util.js";
 import { score } from "../score.js";
-import { fetchEditors, fetchList, fetchPacks } from "../content.js";
+import { fetchEditors, fetchList } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
@@ -32,10 +32,10 @@ export default {
                                     <p v-else class="type-label-lg">Legacy</p>
                                 </td>
                                 <td class="level" :class="{ 'active': selected === item.originalIndex, 'error': !item.level }">
-                                    <button id="levelThumbnailReal" @click="selected = item.originalIndex" style="background-color: rgb(255 0 0 / 0); width: 90%; margin: 0.5em;" :style="getLevelThumbnail(item.originalIndex, list)" :class="{ 'active': selected === item.originalIndex, 'error': !item.level }">
+                                    <button id="levelThumbnailReal" @click="selected = item.originalIndex" style="background-color: rgb(255 0 0 / 0); width: 90%; margin: 0.5em;" :style="item.level ? getLevelThumbnail(item.originalIndex, list) : {}" :class="{ 'active': selected === item.originalIndex, 'error': !item.level }">
                                         <span class="type-label-lg
                                         ">{{ item.level?.name || \`Error (\${item.err}.json)\` }}</span>
-                                        <span class="type-label-sm">Verified by {{ item.level.verifier }}</span>
+                                        <span class="type-label-sm">Verified by {{ item.level?.verifier }}</span>
                                     </button>
                                 </td>
                     </tr>
@@ -345,31 +345,34 @@ export default {
         },
     },
     async mounted() {
-        // Hide loading spinner
-        this.list = await fetchList();
-        this.editors = await fetchEditors();
-		this.packs = await fetchPacks();
-        this.selected = await getSelectSelect(this.list);
+        try {
+            this.list = await fetchList();
+            this.editors = await fetchEditors();
 
-        // Error handling
-        if (!this.list) {
+            if (!this.list) {
+                this.errors = [
+                    "Failed to load list. Retry in a few minutes or notify list staff.",
+                ];
+            } else {
+                this.selected = await getSelectSelect(this.list);
+                this.errors.push(
+                    ...this.list
+                        .filter(([_, err]) => err)
+                        .map(([_, err]) => `Failed to load level. (${err}.json)`)
+                );
+                if (!this.editors) {
+                    this.errors.push("Failed to load list editors.");
+                }
+            }
+        } catch (error) {
+            console.error("Failed to initialize list page.", error);
+            this.list = null;
             this.errors = [
                 "Failed to load list. Retry in a few minutes or notify list staff.",
             ];
-        } else {
-            this.errors.push(
-                ...this.list
-                    .filter(([_, err]) => err)
-                    .map(([_, err]) => {
-                        return `Failed to load level. (${err}.json)`;
-                    })
-            );
-            if (!this.editors) {
-                this.errors.push("Failed to load list editors.");
-            }
+        } finally {
+            this.loading = false;
         }
-
-        this.loading = false;
     },
     methods: {
     applyFilters() {
