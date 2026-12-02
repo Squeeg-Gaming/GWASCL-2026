@@ -14,6 +14,11 @@
         "name": "Delgado_Yeet_404",
         "link": "https://www.youtube.com/@Gangsterdino716"
       },
+    {
+        "role": "owner",
+        "name": "randomperson_360",
+        "link": "https://www.youtube.com/@randomperson_3600"
+     },
         {
         "role": "owner",
         "name": "wucaf",
@@ -90,6 +95,11 @@
         "link": "https://scratch.mit.edu/users/ECLIPSEteam/"
     },
     {
+        "role": "admin",
+        "name": "poyomannnnn",
+        "link": "https://scratch.mit.edu/users/poyomannnnn/"
+    },
+    {
         "role": "helper",
         "name": "Hypersonic_Time",
         "link": "https://scratch.mit.edu/users/hypersonic_time/"
@@ -116,8 +126,8 @@
     },
     {
         "role": "helper",
-        "name": "Wallyt12",
-        "link": "https://www.youtube.com/@wallyt_games7420"
+        "name": "jsgoofy",
+        "link": ""
     },
     {
         "role": "helper",
