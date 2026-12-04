@@ -4,10 +4,15 @@
     "author": "9tn",
     "creators": ["9tn"],
     "verifier": "AstroGuy",
-    "verification": "https://www.youtube.com/watch?v=lYwPjmSQDTI",
+    "verification": "https://www.youtube.com/watch?v=TmPh5W6nMzs",
     "percentToQualify": "100",
     "password": "Alternating/CBF",
     "records": [
-
+                                                                                       {
+            "user": "Sandwich",
+            "link": "https://www.youtube.com/watch?v=TmPh5W6nMzs",
+            "percent": 100,
+            "hz": 240
+        }
     ]
 }
