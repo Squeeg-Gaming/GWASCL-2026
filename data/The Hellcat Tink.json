@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Rake/CBF",
     "records": [
+            {
+                "user": "SmellY",
+            "link": "https://medal.tv/games/geometry-dash/clips/o4q0FU9UnrgTC99l3?invite=cr-MSxvbWosNjI2Nzg2OTk5",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
