@@ -13,6 +13,25 @@ const levelLoadAttempts = 3;
 const listCache = new Map();
 const listPathsCache = new Map();
 
+export function getSpamMethods(password) {
+  if (typeof password !== "string") {
+    return [];
+  }
+
+  const settingOrValue = /(?:fps|cps|cbf|no rt|actuation|mouse|free to copy)/i;
+  const numericValue = /^\d+(?:\.\d+)?(?:\s*(?:hz|fps|cps))?$/i;
+  const metadata = /^(?:a(?: -.*)?|n|no|not copyable|solo|uncapped)$/i;
+
+  return password.split("/")
+    .map((method) => method.trim())
+    .filter((method) =>
+      method &&
+      !settingOrValue.test(method) &&
+      !numericValue.test(method) &&
+      !metadata.test(method)
+    );
+}
+
 function getListFileName() {
   let params = new URLSearchParams(document.location.search);
   let whichList = params.get("list");
@@ -336,6 +355,9 @@ export async function fetchLeaderboard(list) {
 
     // Records
 
+    const spamMethods = getSpamMethods(level.password);
+    const spamMethod = spamMethods.length === 1 ? spamMethods[0] : null;
+
     level.records.forEach((record) => {
       const user = Object.keys(scoreMap).find(
         (u) => u.toLowerCase() === record.user.toLowerCase(),
@@ -362,6 +384,8 @@ export async function fetchLeaderboard(list) {
           score: score(rank + 1, 100, level.percentToQualify),
 
           link: record.link,
+
+          spamMethod,
         });
 
         return;
@@ -377,6 +401,8 @@ export async function fetchLeaderboard(list) {
         score: score(rank + 1, record.percent, level.percentToQualify),
 
         link: record.link,
+
+        spamMethod,
       });
     });
 
@@ -429,10 +455,37 @@ export async function fetchLeaderboard(list) {
 
       .reduce((prev, cur) => prev + cur.score, 0);
 
+    const methodScores = new Map();
+    let hasUnattributedPoints = false;
+    [...completed, ...progressed].forEach((record) => {
+      if (!record.spamMethod) {
+        hasUnattributedPoints ||= record.score > 0;
+        return;
+      }
+
+      const key = record.spamMethod.toLowerCase();
+      const current = methodScores.get(key);
+      methodScores.set(key, {
+        method: current?.method || record.spamMethod,
+        score: (current?.score || 0) + record.score,
+      });
+    });
+
+    let spamMethod;
+    let mostMethodScore = -Infinity;
+    methodScores.forEach(({ method, score: methodScore }) => {
+      if (methodScore > mostMethodScore) {
+        spamMethod = method;
+        mostMethodScore = methodScore;
+      }
+    });
+
     return {
       user,
 
       total: round(total),
+
+      spamMethod: hasUnattributedPoints ? undefined : spamMethod,
 
       ...scores,
     };

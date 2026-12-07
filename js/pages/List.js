@@ -1,7 +1,7 @@
 import { store } from "../main.js";
 import { embed, getEngineSelect, doStuff, getThumbnailImage, incVisits, getYoutubeIdFromUrl, getLevelThumbnail, listLevelNameFilter, getFpsSelect } from "../util.js";
 import { score } from "../score.js";
-import { fetchEditors, fetchListPage } from "../content.js";
+import { fetchEditors, fetchListPage, getSpamMethods } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
@@ -258,25 +258,15 @@ export default {
                 "alterjitter",
                 "rake",
             ]);
-            const settingOrValue = /(?:fps|cps|cbf|no rt|actuation|mouse|free to copy)/i;
-            const numericValue = /^\d+(?:\.\d+)?(?:\s*(?:hz|fps|cps))?$/i;
-            const metadata = /^(?:a(?: -.*)?|n|no|not copyable|solo|uncapped)$/i;
             const found = new Map();
 
             for (const entry of this.list || []) {
                 const level = entry?.[0];
-                if (!level || typeof level.password !== "string") continue;
+                if (!level) continue;
 
-                for (const rawMethod of level.password.split("/")) {
-                    const method = rawMethod.trim();
+                for (const method of getSpamMethods(level.password)) {
                     const key = method.toLowerCase();
-                    if (
-                        !method ||
-                        settingOrValue.test(method) ||
-                        numericValue.test(method) ||
-                        metadata.test(method) ||
-                        existing.has(key)
-                    ) continue;
+                    if (existing.has(key)) continue;
                     if (!found.has(key)) found.set(key, method);
                 }
             }
