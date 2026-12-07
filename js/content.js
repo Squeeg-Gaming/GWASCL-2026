@@ -456,10 +456,8 @@ export async function fetchLeaderboard(list) {
       .reduce((prev, cur) => prev + cur.score, 0);
 
     const methodScores = new Map();
-    let hasUnattributedPoints = false;
     [...completed, ...progressed].forEach((record) => {
       if (!record.spamMethod) {
-        hasUnattributedPoints ||= record.score > 0;
         return;
       }
 
@@ -485,7 +483,7 @@ export async function fetchLeaderboard(list) {
 
       total: round(total),
 
-      spamMethod: hasUnattributedPoints ? undefined : spamMethod,
+      spamMethod,
 
       ...scores,
     };
