@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Alternating/60FPS",
     "records": [
+                                {
+            "user": "Cyzyex",
+            "link": "https://www.youtube.com/watch?v=jvaQv6sbjjE",
+            "percent": 100,
+            "hz": "60"
+        }
     ]
 }
