@@ -1,5 +1,5 @@
 {
-    "id": 147592848,
+    "id": 151801923,
     "name": "whizkid05 be like",
     "author": "ad3usgmd",
     "creators": ["ad3usgmd"],
@@ -8,5 +8,17 @@
     "percentToQualify": 100,
     "password": "Alternating/CBF",
     "records": [
+                {
+            "user": "ArturSPAM24",
+            "link": "https://youtube.com/shorts/hCSPb-e_iuc?is=SB5yRv2xhO13GQXn",
+            "percent": 100,
+            "hz": "CBF"
+        },
+                        {
+            "user": "PaperGuy",
+            "link": "https://www.youtube.com/watch?v=xxpSAYn4nsM",
+            "percent": 100,
+            "hz": "CBF"
+        }
     ]
 }
