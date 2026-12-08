@@ -4,7 +4,7 @@
     "author": "ILoveLilies",
     "creators": [],
     "verifier": "ad3usgmd",
-    "verification": "https://www.youtube.com/watch?v=asa-1gIo02o",
+    "verification": "https://youtu.be/O5YDH09s0qc",
     "percentToQualify": "100",
     "password": "Alternating/CBF",
     "records": [
@@ -31,6 +31,12 @@
             "link": "hhttps://youtu.be/_A7o1HA8thw?si=TJGWWtnG78y8nfVh",
             "hz": 240,
             "percent": 100
-         }
+         },
+                                                                {
+            "user": "helomomy",
+            "hz": "CBF",
+            "link": "https://thespamchallengelist.pages.dev/#/",
+            "percent": 100
+        }
     ]
 }
