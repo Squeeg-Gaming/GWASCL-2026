@@ -1,0 +1,27 @@
+.page-packs {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 2rem;
+}
+
+.packs-content {
+    width: min(100%, 64rem);
+    margin-inline: auto;
+}
+
+.pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.pack-card {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-primary);
+}
+
+.pack-card p {
+    margin-top: 0.5rem;
+}
