@@ -8,5 +8,17 @@
     "percentToQualify": 100,
     "password": "Altjitter/Ludwig/102FPS",
     "records": [
+                                                                                                {
+            "user": "Delgado_Yeet_404",
+            "link": "",
+            "percent": 240,
+            "hz": 102
+        },
+                                                                                        {
+            "user": "ivansex69",
+            "link": "https://www.youtube.com/watch?v=qGEdhVFScwo",
+            "percent": 240,
+            "hz": 102
+        }
     ]
 }
