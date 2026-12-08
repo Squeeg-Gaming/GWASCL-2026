@@ -8,5 +8,11 @@
     "percentToQualify": "100",
     "password": "Alternating/CBF",
     "records": [
+                {
+            "user": "ArturSPAM24",
+            "link": "https://www.youtube.com/shorts/4jLQ8nqVnBE",
+            "percent": 100,
+            "hz": "CBF"
+        }
     ]
 }
