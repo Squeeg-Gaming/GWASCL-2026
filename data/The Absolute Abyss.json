@@ -9,5 +9,11 @@
     "password": "Rake/CBF",
     "description": "no idea how to feel about this",
     "records": [
+                                                      {
+        "user": "evnado",
+        "link": "https://youtu.be/pgbJI4aogRI?si=RmBUiUkrCJi-Y6S1",
+        "hz": "240",
+        "percent": 100
+        }
     ]
 }
