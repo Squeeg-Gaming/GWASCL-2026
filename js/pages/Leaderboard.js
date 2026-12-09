@@ -12,6 +12,7 @@ export default {
         list: [],
         loading: true,
         selected: 0,
+        searchQuery: '',
         err: [],
         loadError: null,
     }),
@@ -28,23 +29,36 @@ export default {
                     </p>
                 </div>
                 <div class="board-container">
+                    <input
+                        v-model="searchQuery"
+                        class="btn player-search"
+                        type="search"
+                        placeholder="Search players..."
+                        aria-label="Search leaderboard players"
+                        list="leaderboard-player-options"
+                    >
+                    <datalist id="leaderboard-player-options">
+                        <option v-for="user in leaderboardPlayers" :key="user" :value="user"></option>
+                    </datalist>
                     <table class="board">
-                        <tr v-for="(ientry, i) in leaderboard">
+                        <tr v-for="player in filteredLeaderboard" :key="player.index">
                             <td class="rank">
-                                <p class="type-label-lg">#{{ i + 1 }}</p>
+                                <p class="type-label-lg">#{{ player.index + 1 }}</p>
                             </td>
                             <td class="total">
-                                <p class="type-label-lg">{{ localize(ientry.total) }}</p>
+                                <p class="type-label-lg">{{ localize(player.entry.total) }}</p>
                             </td>
-                            <td class="user" :class="{ 'active': selected == i }">
-                                <button @click="selected = i">
-                                    <span class="type-label-lg">{{ ientry.user }}</span>
-                                    <span v-if="ientry.spamMethod" class="spam-method">{{ ientry.spamMethod }}</span>
+                            <td class="user" :class="{ 'active': selected == player.index }">
+                                <button @click="selected = player.index">
+                                    <span class="type-label-lg">{{ player.entry.user }}</span>
+                                    <span v-if="player.entry.spamMethod" class="spam-method">{{ player.entry.spamMethod }}</span>
                                 </button>
                             </td>
                         </tr>
                     </table>
-                    <p v-if="leaderboard.length === 0" class="type-body-lg">No leaderboard entries found.</p>
+                    <p v-if="filteredLeaderboard.length === 0" class="type-body-lg">
+                        {{ searchQuery.trim() ? 'Choose a player from the suggestions.' : 'No leaderboard entries found.' }}
+                    </p>
                 </div>
                 <div v-if="entry" class="player-container">
                     <div class="player">
@@ -94,7 +108,7 @@ export default {
                         </table>
                         <h2 v-if="uncompleted.length > 0">Uncompleted ({{ uncompleted.length }})</h2>
                         <table class="table">
-                            <tr v-for="score in uncompleted" :key="score.name">
+                            <tr v-for="score in uncompleted" :key="score.index">
                                 <td class="rank">
                                     <p>#{{ score.index + 1 }}</p>
                                 </td>
@@ -110,6 +124,30 @@ export default {
         </main>
     `,
     computed: {
+        leaderboardPlayers() {
+            const users = new Map();
+            this.leaderboard.forEach((entry) => {
+                const user = String(entry.user || '').trim();
+                const key = user.toLocaleLowerCase();
+                if (key && !users.has(key)) {
+                    users.set(key, user);
+                }
+            });
+            return [...users.values()];
+        },
+        filteredLeaderboard() {
+            const query = this.searchQuery.trim().toLocaleLowerCase();
+            if (!query) {
+                return this.leaderboard.map((entry, index) => ({ entry, index }));
+            }
+
+            const index = this.leaderboard.findIndex(
+                (entry) => String(entry.user || '').trim().toLocaleLowerCase() === query,
+            );
+            return index === -1
+                ? []
+                : [{ entry: this.leaderboard[index], index }];
+        },
         entry() {
             return this.leaderboard[this.selected] || null;
         },
@@ -141,6 +179,11 @@ export default {
                     ? [{ name: level.name, index, link: level.verification }]
                     : [],
             );
+        },
+    },
+    watch: {
+        searchQuery() {
+            this.selected = this.filteredLeaderboard[0]?.index ?? -1;
         },
     },
     async mounted() {

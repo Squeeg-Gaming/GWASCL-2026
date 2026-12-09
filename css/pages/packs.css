@@ -20,8 +20,98 @@
     padding: 1.5rem;
     border-radius: 0.75rem;
     background-color: var(--color-primary);
+    border: 0;
+    color: var(--color-on-background);
+    cursor: pointer;
+    text-align: start;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+}
+
+.pack-card:hover {
+    filter: brightness(1.1);
+}
+
+.pack-card:focus-visible {
+    outline: 2px solid var(--color-on-background);
+    outline-offset: 3px;
 }
 
 .pack-card p {
     margin-top: 0.5rem;
+}
+
+.pack-details {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-primary);
+}
+
+.pack-levels {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.pack-levels li {
+    border-radius: 0.5rem;
+}
+
+.pack-level-link,
+.pack-level-unranked {
+    display: grid;
+    grid-template-columns: 4.5rem 5rem 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-background);
+}
+
+.pack-level-thumbnail {
+    width: 4.5rem;
+    height: 3rem;
+    border-radius: 0.25rem;
+    object-fit: cover;
+    background-color: var(--color-primary);
+}
+
+.pack-level-link:hover {
+    background-color: var(--color-background-hover);
+}
+
+.pack-rank {
+    text-align: end;
+}
+
+.pack-records {
+    width: 100%;
+}
+
+.pack-records td {
+    padding-block: 0.75rem;
+}
+
+.pack-records tr + tr td {
+    border-top: 1px solid var(--color-background);
+}
+
+.pack-records .pack-user {
+    width: 100%;
+}
+
+.pack-records a:hover {
+    text-decoration: underline;
+}
+
+.pack-records .pack-progress {
+    text-align: end;
+}
+
+.pack-error {
+    color: var(--color-error);
 }

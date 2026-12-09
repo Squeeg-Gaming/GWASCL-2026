@@ -1,20 +1,323 @@
+import { getThumbnailImage, getYoutubeIdFromUrl } from '../util.js';
+import { score } from '../score.js';
+
+const packDefinitions = [
+    {
+        name: 'Tink pack',
+        levels: ['The Big Tink', 'The Inverse Tink', 'The Dark Tink'],
+    },
+    {
+        name: 'Tink Pack 2',
+        levels: ['The Ruby Tink', 'The Big Tink Rebirth', 'The Black Tink'],
+    },
+    {
+        name: 'Tink Pack 3',
+        levels: ['The Golden Tink', 'The Emerald Tink', 'The Opal Tink'],
+    },
+    {
+        name: 'Tink Pack 4',
+        levels: ['The Communist Tink', 'the sapphire tink', 'The ultimate tink'],
+    },
+    {
+        name: 'Tink Pack 5',
+        levels: ['The Diamond Tink', 'The Absolute Tink', 'The Immortal Tink'],
+    },
+    {
+        name: 'Tink Pack 6',
+        levels: ['The Big Tink Infinity', 'The Obsidian Tink', 'The Zircon Tink'],
+    },
+    {
+        name: 'Tink Pack 7',
+        levels: ['The Weird Tink', 'Unnerfed The Absolute Tink', 'the SPEEDY tink'],
+    },
+    {
+        name: 'Evnado slop pack',
+        levels: ['Uranium', 'PENIS TUTORIAL', 'i murk cash monkey', 'Break Out The Moves', 'accept my records pls'],
+    },
+    {
+        name: 'Vocaloid Control Pack',
+        levels: ['looping', 'Mesmerized', 'Young Girl B'],
+    },
+    {
+        name: 'EFN pack',
+        levels: ['efnx2', 'THE EFN GOD', 'EFN Finale'],
+    },
+    {
+        name: 'CORRIDOR pack',
+        levels: ['Unnerfed KYS CORRIDOR', 'KYS CORRIDOR', 'Black Corridor', 'KMS CORRIDOR', 'KILLED CORRIDOR'],
+    },
+    {
+        name: 'secret top 1 pack',
+        levels: ['rogi clear', 'List Legal', 'Mesmerized'],
+    },
+    {
+        name: 'gsscl spam',
+        levels: ['Shitty KYS CORRIDOR', 'Shitty Double Trouble', 'Shitty For The Notorious B', 'Shitty Mirror GD challenge'],
+    },
+];
+
+function getPackPlayers(levels) {
+    const playersByName = new Map();
+
+    levels.forEach((level) => {
+        level.records.forEach((record) => {
+            if (Number(record.percent) !== 100 || !record.user) {
+                return;
+            }
+
+            const key = String(record.user).toLowerCase();
+            let player = playersByName.get(key);
+            if (!player) {
+                player = {
+                    user: record.user,
+                    levels: new Set(),
+                    link: record.link,
+                };
+                playersByName.set(key, player);
+            }
+            player.levels.add(level.name);
+            if (!player.link && record.link) {
+                player.link = record.link;
+            }
+        });
+    });
+
+    return [...playersByName.values()]
+        .map((player) => ({
+            ...player,
+            completed: player.levels.size,
+        }))
+        .sort((a, b) =>
+            b.completed - a.completed ||
+            a.user.localeCompare(b.user, undefined, { sensitivity: 'base' })
+        );
+}
+
+function getPackCardStyle(levels) {
+    const lowestRankedLevel = levels.reduce(
+        (lowest, level) =>
+            level.rank && (!lowest || level.rank > lowest.rank)
+                ? level
+                : lowest,
+        null,
+    );
+    if (!lowestRankedLevel) {
+        return {};
+    }
+
+    const backgrounds = [
+        'linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55))',
+        `url("${lowestRankedLevel.thumbnail}")`,
+    ];
+    if (lowestRankedLevel.fallbackThumbnail) {
+        backgrounds.push(`url("${lowestRankedLevel.fallbackThumbnail}")`);
+    }
+
+    return { backgroundImage: backgrounds.join(', ') };
+}
+
 export default {
     data: () => ({
-        packs: [
-            { name: 'Coming Soon', levels: [] },
-        ],
+        packs: packDefinitions.map(({ name, levels }) => ({
+            name,
+            levelNames: levels,
+            levelCount: levels.length,
+            difficulty: null,
+            levels: [],
+            players: [],
+            backgroundStyle: {},
+            loading: false,
+            loaded: false,
+            error: null,
+        })),
+        selectedPack: null,
     }),
+    computed: {
+        activePack() {
+            return this.packs.find((pack) => pack.name === this.selectedPack) || null;
+        },
+    },
     template: `
         <main class="page-packs">
             <section class="packs-content">
                 <h1>Map Packs</h1>
                 <div class="pack-grid">
-                    <article v-for="pack in packs" :key="pack.name" class="pack-card">
+                    <button
+                        v-for="pack in packs"
+                        :key="pack.name"
+                        class="pack-card"
+                        type="button"
+                        :style="pack.backgroundStyle"
+                        :aria-expanded="selectedPack === pack.name"
+                        @click="togglePack(pack)"
+                    >
                         <h2>{{ pack.name }}</h2>
-                        <p>{{ pack.levels.length }} levels</p>
-                    </article>
+                        <p>{{ pack.levelCount }} levels</p>
+                        <p>Difficulty: {{ pack.difficulty === null ? '...' : pack.difficulty }}</p>
+                    </button>
                 </div>
+                <section
+                    v-if="activePack"
+                    class="pack-details"
+                    :aria-label="activePack.name"
+                >
+                    <h2>{{ activePack.name }}</h2>
+                    <p v-if="activePack.loading">Loading pack records...</p>
+                    <template v-else-if="activePack.error">
+                        <p class="pack-error">{{ activePack.error }}</p>
+                        <button class="btn" type="button" @click="loadPack(activePack)">
+                            Retry loading pack
+                        </button>
+                    </template>
+                    <template v-else>
+                        <h3>Levels</h3>
+                        <ol class="pack-levels">
+                            <li v-for="level in activePack.levels" :key="level.name">
+                                <a
+                                    v-if="level.rank"
+                                    class="pack-level-link"
+                                    :href="'/?selected=' + level.rank + '#/'"
+                                >
+                                    <img
+                                        class="pack-level-thumbnail"
+                                        :src="level.thumbnail"
+                                        alt=""
+                                        @error="useThumbnailFallback($event, level)"
+                                    >
+                                    <span class="pack-rank">#{{ level.rank }}</span>
+                                    <span>{{ level.name }}</span>
+                                </a>
+                                <div v-else class="pack-level-unranked">
+                                    <img
+                                        class="pack-level-thumbnail"
+                                        :src="level.thumbnail"
+                                        alt=""
+                                        @error="useThumbnailFallback($event, level)"
+                                    >
+                                    <span class="pack-rank">Unranked</span>
+                                    <span>{{ level.name }}</span>
+                                </div>
+                            </li>
+                        </ol>
+                        <h3>Pack completions</h3>
+                        <table class="pack-records">
+                            <tbody>
+                                <tr v-for="player in activePack.players" :key="player.user">
+                                    <td class="pack-user">
+                                        <a
+                                            v-if="player.link"
+                                            :href="player.link"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >{{ player.user }}</a>
+                                        <span v-else>{{ player.user }}</span>
+                                    </td>
+                                    <td class="pack-progress">{{ player.completed }}/{{ activePack.levelCount }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p v-if="activePack.players.length === 0">No completions recorded yet.</p>
+                    </template>
+                </section>
             </section>
         </main>
     `,
+    methods: {
+        useThumbnailFallback(event, level) {
+            if (event.target.dataset.fallbackApplied) {
+                event.target.hidden = true;
+                return;
+            }
+
+            event.target.dataset.fallbackApplied = 'true';
+            if (level.fallbackThumbnail) {
+                event.target.src = level.fallbackThumbnail;
+            } else {
+                event.target.hidden = true;
+            }
+        },
+        togglePack(pack) {
+            this.selectedPack = this.selectedPack === pack.name ? null : pack.name;
+            if (this.selectedPack === pack.name && (!pack.loaded || pack.error)) {
+                this.loadPack(pack);
+            }
+        },
+        async loadPack(pack) {
+            if (pack.loading) {
+                return;
+            }
+
+            pack.loading = true;
+            pack.error = null;
+            try {
+                const listResponse = await fetch('/data/_list.json');
+                if (!listResponse.ok) {
+                    throw new Error(`Could not load list ranks (HTTP ${listResponse.status}).`);
+                }
+                const list = await listResponse.json();
+                if (!Array.isArray(list)) {
+                    throw new Error('List data is not an array.');
+                }
+
+                const levels = await Promise.all(
+                    pack.levelNames.map(async (name) => {
+                        const rankIndex = list.findIndex(
+                            (path) => path.toLowerCase() === name.toLowerCase(),
+                        );
+                        const path = rankIndex >= 0 ? list[rankIndex] : name;
+                        const response = await fetch(
+                            `/data/${encodeURIComponent(path)}.json`,
+                        );
+                        if (!response.ok) {
+                            throw new Error(`Could not load ${name} (HTTP ${response.status}).`);
+                        }
+                        const level = await response.json();
+                        if (!level || !Array.isArray(level.records)) {
+                            throw new Error(`Records for ${name} are not available.`);
+                        }
+
+                        const isYoutubeVerification =
+                            typeof level.verification === 'string' &&
+                            /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\//i.test(level.verification);
+                        const youtubeId = isYoutubeVerification
+                            ? getYoutubeIdFromUrl(level.verification).split(/[?&]/, 1)[0]
+                            : '';
+
+                        return {
+                            name: level.name || name,
+                            rank: rankIndex + 1 || null,
+                            percentToQualify: level.percentToQualify,
+                            records: level.records,
+                            thumbnail: getThumbnailImage(level.name || name),
+                            fallbackThumbnail: youtubeId
+                                ? `https://img.youtube.com/vi/${youtubeId}/mqdefault.jpg`
+                                : null,
+                        };
+                    }),
+                );
+                pack.levels = levels.sort(
+                    (a, b) => (a.rank || Infinity) - (b.rank || Infinity),
+                );
+                pack.players = getPackPlayers(pack.levels);
+                pack.backgroundStyle = getPackCardStyle(pack.levels);
+                const totalPoints = pack.levels.reduce(
+                    (total, level) =>
+                        total + (level.rank
+                            ? score(level.rank, 100, level.percentToQualify)
+                            : 0),
+                    0,
+                );
+                pack.difficulty = Number((totalPoints / 10).toFixed(3));
+                pack.loaded = true;
+            } catch (error) {
+                console.error(`Failed to load ${pack.name} data.`, error);
+                pack.error = error.message || `Failed to load ${pack.name} data.`;
+            } finally {
+                pack.loading = false;
+            }
+        },
+    },
+    mounted() {
+        this.packs.forEach((pack) => this.loadPack(pack));
+    },
 };

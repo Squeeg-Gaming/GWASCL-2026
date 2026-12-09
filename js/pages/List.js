@@ -165,11 +165,11 @@ export default {
                     <main style="display: flex; flex-direction: column; align-items: left; gap: 24px; text-align: left; overflow: hidden; overflow-y: auto; max-height: 300px; width: 700px; border: 3px solid var(--color-primary); border-radius: 5px;">
             			<div style="display: flex; flex-direction: column; align-items: left; gap: 24px; overflow: visible; margin-left: 10px; margin-top: 12px">
                             <h2>7/5/26</h2>
-                            <p class="cl">- <clw>The Immortal Tink (Ludwig)</clw> has been placed at <clw>#1</clw></p>
-                            <p class="cl">- <clw>hurtful level b</clw> has been placed at <clw>#7</clw></p>
-                            <p class="cl">- <clw>The Emerald Tink (Ludwig)</clw> has been placed at <clw>#12</clw></p>
-                            <p class="cl">- <clw>Hellcat Tutorial III</clw> has been placed at <clw>#21</clw></p>
-                             <p class="cl">- <clw>Unnerfed The Big Christmas</clw> has been placed at <clw>#36</clw></p>
+                            <p class="cl">- <span class="clw">The Immortal Tink (Ludwig)</span> has been placed at <span class="clw">#1</span></p>
+                            <p class="cl">- <span class="clw">hurtful level b</span> has been placed at <span class="clw">#7</span></p>
+                            <p class="cl">- <span class="clw">The Emerald Tink (Ludwig)</span> has been placed at <span class="clw">#12</span></p>
+                            <p class="cl">- <span class="clw">Hellcat Tutorial III</span> has been placed at <span class="clw">#21</span></p>
+                             <p class="cl">- <span class="clw">Unnerfed The Big Christmas</span> has been placed at <span class="clw">#36</span></p>
 							<p class="cl">hello changelog!</p>
 				</div>
         			</main>
