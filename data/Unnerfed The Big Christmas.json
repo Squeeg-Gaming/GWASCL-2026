@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Rake/CBF",
     "records": [
+                                            {
+            "user": "evnado",
+            "link": "https://youtu.be/xhAt9bW1AJo?si=AjOAnba1fftyru55",
+            "percent": 100,
+            "hz": 240
+            }
         ]
 }
