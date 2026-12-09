@@ -72,7 +72,7 @@ const packDefinitions = [
     },
     {
         name: 'ZeroFactorial pack',
-        levels: ['1c34', 'Adultlike', 'The eye of rah (Jitter)', 'phideltnoclass', 'thirtyfive', 'Sakupen Spiral'],
+        levels: ['1c34', 'Adultlike', 'Topi Always Clear', 'phideltnoclass', 'thirtyfive', 'Sakupen Spiral'],
     },
     {
         name: 'FlyHec pack',
@@ -118,7 +118,87 @@ const packDefinitions = [
         name: 'Hyperwig pack',
         levels: ['Nessus XYZ', 'outbreak perfected ludwigging', 'death 2024 silent', 'the immortal tink ludwig'],
     },
-];
+    {
+        name: 'Anchovies pack',
+        levels: ['Blue Anchovies', 'Red Anchovies', 'Green Anchovies', 'pink anchovies'],
+    },
+    {
+        name: 'Uncapped pack 1',
+        levels: ['VISION', 'MeowPau Challenge Uncapped', 'drastic industries (UNCAPPED)', 'GARBANZO PEPINO (Uncapped)'],
+    },
+    {
+        name: 'Uncapped pack 2',
+        levels: ['UGOLSFRKYSS Uncapped', 'Dont Even', 'Cosmic Spam Uncapped', 'WINGs'],
+    },
+    {
+        name: 'Chaos pack',
+        levels: ['ywuchaos shall conquer', 'Chaos Circles Spam', 'chaos chal nerf', 'CHAOS'],
+    },
+    {
+        name: 'Celestial pack',
+        levels: ['Galaxyic raking', 'Intergalaxyic Raking', 'Cosmic Raking', 'Corners of Space'],
+    },
+    {
+        name: 'Ludwigs Laboratory',
+        levels: ['Aint Doin (Ludwig)', 'Salami Slap v2 (Ludwig)', 'Je Never Clear (Ludwig)', 'balloonboi esque lvl (Ludwig)'],
+    },
+    {
+        name: 'BBC pack',
+        levels: ['The Hammer of BBC', 'The Redux of BBC', 'The Master of BBC', 'The Love of BBC'],
+    },
+    {
+        name: 'BBC pack 2',
+        levels: ['The Champion of BBC', 'Return To BBC', 'inst adam bbc', 'Appeal to BBC'],
+    },
+    {
+        name: 'Goober pack',
+        levels: ['Goober Pepino', 'vny pepino', 'chervyachok pepino', 'gooberest pepino'],
+    },
+    {
+        name: 'Goober pack 2',
+        levels: ['The Abyss Pepino', 'Jolly Pepino', 'Da Gooberest Pepino', 'Haunted Pepino'],
+    },
+    {
+        name: 'Mythic pack',
+        levels: ['I AM CLAM', 'Crescent Jitter', 'smelly 67 tutorial', 'cp tutorial', 'The Obsidian Tink'],
+    },
+    {
+        name: 'I AM PACK',
+        levels: ['I AM HAM', 'i am lamb', 'I AM SAM', 'I AM SPAM (30 FPS)'],
+    },
+    {
+        name: 'I AM PACK 2',
+        levels: ['I AM SAM (CBF)', 'I AM LAMB (CBF)', 'I AM SPAM', 'I AM SHAZAM'],
+    },
+    {
+        name: 'Unpatchable Pack',
+        levels: ['Unpatchable', 'Unpatchable v2', 'Yellow Unpatchable', 'Red Unpatchable', 'Black Unpatchable'],
+    },
+    {
+        name: 'The Grayscale Trilogy',
+        levels: ['Unnerfed The Abyss', 'Forgotten Forethought', '𝐵𝓁𝒶𝒸𝓀 𝐹𝓇𝒾𝒹𝒶𝓎'],
+    },
+    {
+        name: 'Mastery Pack',
+        levels: ['SAKUPEN SPAM (jitter)', 'Perfection Rarity', 'LGT', 'jiter contrel', 'Camman18 Spam'],
+    },
+    {
+        name: 'Tower Takeover',
+        levels: ['Tower C', 'Tower B', 'Tower Cart'],
+    },
+    {
+        name: 'Salami Pack',
+        levels: ['Salami Slap v2 (Ludwig)', 'Salami Slap Jitter', 'Salami Slap V2'],
+    },
+    {
+        name: 'The Destiny Pack',
+        levels: ['The Sword of Crota', 'KingsFall', 'Outbreak Perfected', 'Osteo Striga'],
+    },
+    {
+        name: 'Super Jitter Pack',
+        levels: ['Fuel The Fire', 'Not like i like you', 'AP-Mars Deal Dough', 'Frozen Tears'],
+    },
+    ];
 
 function getPackPlayers(levels) {
     const playersByName = new Map();
