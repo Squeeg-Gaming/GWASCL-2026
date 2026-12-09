@@ -144,7 +144,7 @@ const packDefinitions = [
     },
     {
         name: 'BBC pack',
-        levels: ['The Hammer of BBC', 'The Redux of BBC', 'The Master of BBC', 'The Love of BBC'],
+        levels: ['Hammer of BBC', 'BBC REDUX', 'The Master of BBC', 'The Love of BBC'],
     },
     {
         name: 'BBC pack 2',
