@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Altjitter/Ludwig/CBF",
     "records": [
+                                                        {
+            "user": "evnado",
+            "link": "https://youtu.be/r6FgHvs1WMM",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
