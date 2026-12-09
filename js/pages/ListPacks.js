@@ -70,6 +70,54 @@ const packDefinitions = [
         name: 'vny8 pack 2',
         levels: ['GARBANZO (Jitter)', 'Sonder (jitter)', 'The eye of rah (Jitter)', 'jitter ExAM (Jitter)'],
     },
+    {
+        name: 'ZeroFactorial pack',
+        levels: ['1c34', 'Adultlike', 'The eye of rah (Jitter)', 'phideltnoclass', 'thirtyfive', 'Sakupen Spiral'],
+    },
+    {
+        name: 'FlyHec pack',
+        levels: ['cherry tree', 'the flesh i wear', 'Speed obsolete', 'TERMINUS'],
+    },
+    {
+        name: '6015 pack 1',
+        levels: ['Unpatchable', 'purple roof', 'nick girl', 'I AM HAM'],
+    },
+    {
+        name: '6015 pack 2',
+        levels: ['1ss', 'Empanada', 'i am lamb', 'i am lamb infinity'],
+    },
+    {
+        name: '6015 pack 3',
+        levels: ['Cloudy Skies', 'christmas spirit', 'MODERN VIP', 'Not Easy R'],
+    },
+    {
+        name: '6015 pack 4',
+        levels: ['Throwin Hands', 'noisypoopiecookie', 'End Credits', 'Savulohi'],
+    },
+    {
+        name: '6015 pack 5',
+        levels: ['Camman18 spam', 'Blades', 'Risk Money', 'modded minecraft cop'],
+    },
+    {
+        name: '6015 pack 5',
+        levels: ['Camman18 spam', 'Blades', 'Risk Money', 'modded minecraft cop'],
+    },
+    {
+        name: '6015 pack 6',
+        levels: ['Evil Plans', 'it will hurt v2', 'fardstep', 'trick no extend'],
+    },
+    {
+        name: '6015 pack 7',
+        levels: ['Easy For Look', 'SPINNIN IN CIRCLES', 'TriCk Extension', 'Red Death'],
+    },
+    {
+        name: 'Crescent pack',
+        levels: ['Crescent', 'Crescent Jitter', 'crescent version 61', 'Invisible Crescent'],
+    },
+    {
+        name: 'Hyperwig pack',
+        levels: ['Nessus XYZ', 'outbreak perfected ludwigging', 'death 2024 silent', 'the immortal tink ludwig'],
+    },
 ];
 
 function getPackPlayers(levels) {
