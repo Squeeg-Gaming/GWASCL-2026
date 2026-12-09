@@ -4,7 +4,7 @@ import { score } from '../score.js';
 const packDefinitions = [
     {
         name: 'rookies pack',
-        levels: ['Minusspam', 'alexspam', 'Sod', 'Jew spam'],
+        levels: ['Minusspam', 'alexspam', 'Sod', 'Jew'],
     },
     {
         name: 'Tink pack',
