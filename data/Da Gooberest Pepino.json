@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Ludwig/CBF",
     "records": [
+                                {
+            "user": "JustAnUnknown",
+            "link": "https://discord.com/channels/1519388997963743354/1519388999528087604/1580049737036472370",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
