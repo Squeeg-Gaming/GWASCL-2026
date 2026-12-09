@@ -164,6 +164,10 @@ export default {
 
                     <main style="display: flex; flex-direction: column; align-items: left; gap: 24px; text-align: left; overflow: hidden; overflow-y: auto; max-height: 300px; width: 700px; border: 3px solid var(--color-primary); border-radius: 5px;">
             			<div style="display: flex; flex-direction: column; align-items: left; gap: 24px; overflow: visible; margin-left: 10px; margin-top: 12px">
+                            <h2>12/9/26</h2>
+                            <p class="cl">- <span class="clw">Unnamed evnado</span> has been placed at <span class="clw">#67</span></p>
+                            <p class="cl">- <span class="clw">rap god rake</span> has been placed at <span class="clw">#147</span></p>
+                            <p class="cl">- <clw>Delgados Demise</clw> has been raised from <clw>#2</clw> to <clw>#1</clw>, above <clw>Fuel The Fire</clw></p>
                             <h2>7/5/26</h2>
                             <p class="cl">- <span class="clw">The Immortal Tink (Ludwig)</span> has been placed at <span class="clw">#1</span></p>
                             <p class="cl">- <span class="clw">hurtful level b</span> has been placed at <span class="clw">#7</span></p>
