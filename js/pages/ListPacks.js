@@ -3,6 +3,10 @@ import { score } from '../score.js';
 
 const packDefinitions = [
     {
+        name: 'rookies pack',
+        levels: ['Minusspam', 'alexspam', 'Sod', 'Jew spam'],
+    },
+    {
         name: 'Tink pack',
         levels: ['The Big Tink', 'The Inverse Tink', 'The Dark Tink'],
     },
@@ -51,10 +55,6 @@ const packDefinitions = [
         levels: ['rogi clear', 'List Legal', 'Mesmerized'],
     },
     {
-        name: 'rookies pack',
-        levels: ['Minusspam', 'Alex spam', 'Sod', 'Jew spam'],
-    },
-    {
         name: 'gsscl spam',
         levels: ['Shitty KYS CORRIDOR', 'Shitty Double Trouble', 'Shitty For The Notorious B', 'Shitty Mirror GD challenge'],
     },
@@ -63,12 +63,12 @@ const packDefinitions = [
         levels: ['Hellcat Tutorial', 'The Fallen', 'Infernal Machine', 'TAA Leaked', 'BLJ Never Clear', 'Final Exam', 'Black Hammer'],
     },
     {
-        name: 'rookies pack',
-        levels: ['Minusspam', 'Alex spam', 'Sod', 'Jew spam'],
-    },
-    {
         name: 'vny8 pack 1',
         levels: ['kaLLov1y uro v3n', 'Purple Roof (CBF Jitter)', 'rogi clear', 'kurnika', 'Naucalpan (Jitter)'],
+    },
+    {
+        name: 'vny8 pack 2',
+        levels: ['GARBANZO (Jitter)', 'Sonder (jitter)', 'The eye of rah (Jitter)', 'jitter ExAM (Jitter)'],
     },
 ];
 
