@@ -8,5 +8,11 @@
     "percentToQualify": "100",
     "password": "Doublejitter/CBF",
    "records": [
+                       {
+        "user": "evnado",
+        "link": "https://youtu.be/2uINHz9I9bE?si=6lWsj1dMDHRed2sB",
+        "hz": "240",
+        "percent": 100
+        }
     ]
 }
