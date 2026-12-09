@@ -51,8 +51,24 @@ const packDefinitions = [
         levels: ['rogi clear', 'List Legal', 'Mesmerized'],
     },
     {
+        name: 'rookies pack',
+        levels: ['Minusspam', 'Alex spam', 'Sod', 'Jew spam'],
+    },
+    {
         name: 'gsscl spam',
         levels: ['Shitty KYS CORRIDOR', 'Shitty Double Trouble', 'Shitty For The Notorious B', 'Shitty Mirror GD challenge'],
+    },
+    {
+        name: 'Hellcat And Friends pack',
+        levels: ['Hellcat Tutorial', 'The Fallen', 'Infernal Machine', 'TAA Leaked', 'BLJ Never Clear', 'Final Exam', 'Black Hammer'],
+    },
+    {
+        name: 'rookies pack',
+        levels: ['Minusspam', 'Alex spam', 'Sod', 'Jew spam'],
+    },
+    {
+        name: 'vny8 pack 1',
+        levels: ['kaLLov1y uro v3n', 'Purple Roof (CBF Jitter)', 'rogi clear', 'kurnika', 'Naucalpan (Jitter)'],
     },
 ];
 
