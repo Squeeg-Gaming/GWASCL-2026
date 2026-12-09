@@ -278,7 +278,7 @@ export default {
     }),
     computed: {
         activePack() {
-            return this.packs.find((pack) => pack.name === this.selectedPack) || null;
+            return this.selectedPack;
         },
     },
     template: `
@@ -286,83 +286,83 @@ export default {
             <section class="packs-content">
                 <h1>Map Packs</h1>
                 <div class="pack-grid">
+                    <template v-for="(pack, index) in packs" :key="index">
                     <button
-                        v-for="pack in packs"
-                        :key="pack.name"
                         class="pack-card"
                         type="button"
                         :style="pack.backgroundStyle"
-                        :aria-expanded="selectedPack === pack.name"
+                        :aria-expanded="selectedPack === pack"
                         @click="togglePack(pack)"
                     >
                         <h2>{{ pack.name }}</h2>
                         <p>{{ pack.levelCount }} levels</p>
                         <p>Difficulty: {{ pack.difficulty === null ? '...' : pack.difficulty }}</p>
                     </button>
+                    <section
+                        v-if="selectedPack === pack"
+                        class="pack-details"
+                        :aria-label="activePack.name"
+                    >
+                        <h2>{{ activePack.name }}</h2>
+                        <p v-if="activePack.loading">Loading pack records...</p>
+                        <template v-else-if="activePack.error">
+                            <p class="pack-error">{{ activePack.error }}</p>
+                            <button class="btn" type="button" @click="loadPack(activePack)">
+                                Retry loading pack
+                            </button>
+                        </template>
+                        <template v-else>
+                            <h3>Levels</h3>
+                            <ol class="pack-levels">
+                                <li v-for="level in activePack.levels" :key="level.name">
+                                    <a
+                                        v-if="level.rank"
+                                        class="pack-level-link"
+                                        :href="'/?selected=' + level.rank + '#/'"
+                                    >
+                                        <img
+                                            class="pack-level-thumbnail"
+                                            :src="level.thumbnail"
+                                            alt=""
+                                            @error="useThumbnailFallback($event, level)"
+                                        >
+                                        <span class="pack-rank">#{{ level.rank }}</span>
+                                        <span>{{ level.name }}</span>
+                                    </a>
+                                    <div v-else class="pack-level-unranked">
+                                        <img
+                                            class="pack-level-thumbnail"
+                                            :src="level.thumbnail"
+                                            alt=""
+                                            @error="useThumbnailFallback($event, level)"
+                                        >
+                                        <span class="pack-rank">Unranked</span>
+                                        <span>{{ level.name }}</span>
+                                    </div>
+                                </li>
+                            </ol>
+                            <h3>Pack completions</h3>
+                            <table class="pack-records">
+                                <tbody>
+                                    <tr v-for="player in activePack.players" :key="player.user">
+                                        <td class="pack-user">
+                                            <a
+                                                v-if="player.link"
+                                                :href="player.link"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >{{ player.user }}</a>
+                                            <span v-else>{{ player.user }}</span>
+                                        </td>
+                                        <td class="pack-progress">{{ player.completed }}/{{ activePack.levelCount }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p v-if="activePack.players.length === 0">No completions recorded yet.</p>
+                        </template>
+                    </section>
+                    </template>
                 </div>
-                <section
-                    v-if="activePack"
-                    class="pack-details"
-                    :aria-label="activePack.name"
-                >
-                    <h2>{{ activePack.name }}</h2>
-                    <p v-if="activePack.loading">Loading pack records...</p>
-                    <template v-else-if="activePack.error">
-                        <p class="pack-error">{{ activePack.error }}</p>
-                        <button class="btn" type="button" @click="loadPack(activePack)">
-                            Retry loading pack
-                        </button>
-                    </template>
-                    <template v-else>
-                        <h3>Levels</h3>
-                        <ol class="pack-levels">
-                            <li v-for="level in activePack.levels" :key="level.name">
-                                <a
-                                    v-if="level.rank"
-                                    class="pack-level-link"
-                                    :href="'/?selected=' + level.rank + '#/'"
-                                >
-                                    <img
-                                        class="pack-level-thumbnail"
-                                        :src="level.thumbnail"
-                                        alt=""
-                                        @error="useThumbnailFallback($event, level)"
-                                    >
-                                    <span class="pack-rank">#{{ level.rank }}</span>
-                                    <span>{{ level.name }}</span>
-                                </a>
-                                <div v-else class="pack-level-unranked">
-                                    <img
-                                        class="pack-level-thumbnail"
-                                        :src="level.thumbnail"
-                                        alt=""
-                                        @error="useThumbnailFallback($event, level)"
-                                    >
-                                    <span class="pack-rank">Unranked</span>
-                                    <span>{{ level.name }}</span>
-                                </div>
-                            </li>
-                        </ol>
-                        <h3>Pack completions</h3>
-                        <table class="pack-records">
-                            <tbody>
-                                <tr v-for="player in activePack.players" :key="player.user">
-                                    <td class="pack-user">
-                                        <a
-                                            v-if="player.link"
-                                            :href="player.link"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >{{ player.user }}</a>
-                                        <span v-else>{{ player.user }}</span>
-                                    </td>
-                                    <td class="pack-progress">{{ player.completed }}/{{ activePack.levelCount }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <p v-if="activePack.players.length === 0">No completions recorded yet.</p>
-                    </template>
-                </section>
             </section>
         </main>
     `,
@@ -381,8 +381,8 @@ export default {
             }
         },
         togglePack(pack) {
-            this.selectedPack = this.selectedPack === pack.name ? null : pack.name;
-            if (this.selectedPack === pack.name && (!pack.loaded || pack.error)) {
+            this.selectedPack = this.selectedPack === pack ? null : pack;
+            if (this.selectedPack === pack && (!pack.loaded || pack.error)) {
                 this.loadPack(pack);
             }
         },
