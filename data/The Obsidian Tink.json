@@ -8,6 +8,12 @@
     "percentToQualify": 100,
     "password": "Rake/CBF",
     "records": [
+                                        {
+        "user": "evnado",
+        "link": "https://youtu.be/1qQhRJzIfcY",
+        "hz": "240",
+        "percent": 100
+        },
         {
             "user": "CashMonkey78",
             "link": "https://medal.tv/games/geometry-dash/clips/o23opv2Yes4Fdnnbd?invite=cr-MSxoeEUsMTAyMzE5NDEyNg",
