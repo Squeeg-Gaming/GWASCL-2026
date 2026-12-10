@@ -8,5 +8,11 @@
     "percentToQualify": "100",
     "password": "Rake/240FPS/No CBF",
     "records": [
+                {
+        "user": "evnado",
+        "link": "https://youtu.be/dWIg8e-oVNI",
+        "hz": "240",
+        "percent": 100
+        }
     ]
 }
