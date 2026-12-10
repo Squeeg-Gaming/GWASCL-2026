@@ -363,22 +363,34 @@ export default {
             return this.packs;
         },
         video() {
+            if (!this.level) {
+                return "";
+            }
             if (!this.level.showcase) {
 				console.warn("! Level Names:");
 				for (let i = 0; i < this.list.length; i++) {
-                    console.warn(this.list[i][0].name);
+                    console.warn(this.list[i]?.[0]?.name);
                 }
 				console.warn("! Level Info:");
 				for (let i = 0; i < this.list.length; i++) {
-                    console.warn(this.list[i][0].name + "⓪" + this.list[i][0].verifier + "⓪" + this.list[i][0].author + "⓪" + this.list[i][0].engine + "⓪");
+                    const level = this.list[i]?.[0];
+                    if (level) {
+                        console.warn(level.name + "⓪" + level.verifier + "⓪" + level.author + "⓪" + level.engine + "⓪");
+                    }
                 }
 				console.warn("! Level URL's:");
                 for (let i = 0; i < this.list.length; i++) {
-                    console.warn(this.list[i][0].id + "⓪" + this.list[i][0].itchLink + "⓪" + this.list[i][0].itchLink2 + "⓪");
+                    const level = this.list[i]?.[0];
+                    if (level) {
+                        console.warn(level.id + "⓪" + level.itchLink + "⓪" + level.itchLink2 + "⓪");
+                    }
                 }
 				console.warn("! Level Videos:");
                 for (let i = 0; i < this.list.length; i++) {
-                    console.warn(getYoutubeIdFromUrl(this.list[i][0].verification));
+                    const level = this.list[i]?.[0];
+                    if (level) {
+                        console.warn(getYoutubeIdFromUrl(level.verification));
+                    }
                 }
 				
                 return embed(this.level.verification);

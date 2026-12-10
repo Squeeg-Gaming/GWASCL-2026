@@ -74,6 +74,9 @@ export function getThumbnailImage(lvlName) {
     return `../assets/levels/${encodeURIComponent(lvlName)}.png`;
 }
 export function embed(video) {
+        if (typeof video !== "string" || video.trim() === "") {
+            return "";
+        }
         if(video.includes("medal.tv")) {
             return `https://medal.tv/clip/${getMedalIdFromUrl(video)}`;
         } else {
