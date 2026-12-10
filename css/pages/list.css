@@ -168,6 +168,35 @@
     margin-left: 24px;
     color: #808080;
 }
+.changelog-history {
+    display: flex;
+    flex: 0 0 300px;
+    flex-direction: column;
+    gap: 24px;
+    height: 300px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 12px 10px;
+    text-align: left;
+    width: 700px;
+    border: 3px solid var(--color-primary);
+    border-radius: 5px;
+}
+.changelog-history > div {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.changelog-history > div > * {
+    flex: 0 0 auto;
+}
+.changelog-history h2::before,
+.changelog-history h2::after,
+.changelog-history p::before,
+.changelog-history p::after {
+    display: none;
+}
 .cl .clw {
     color: var(--color-on-background);
 	font-weight: 550;

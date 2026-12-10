@@ -1,7 +1,7 @@
 import { store } from "../main.js";
 import { embed, getEngineSelect, doStuff, getThumbnailImage, incVisits, getYoutubeIdFromUrl, getLevelThumbnail, listLevelNameFilter, getFpsSelect } from "../util.js";
 import { score } from "../score.js";
-import { fetchEditors, fetchListPage, getSpamMethods } from "../content.js";
+import { fetchChangelog, fetchEditors, fetchListPage, getSpamMethods } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
@@ -157,36 +157,17 @@ export default {
                     </p>
 					<h2>Changelog</h2>
 
-			<!-- new guide -->
-
-			<!-- add level: <p class="cl">- <clw>name</clw> has been placed at <clw>#</clw>, above <clw>name</clw> and below <clw>name</clw></p> -->
-			<!-- raise level: <p class="cl">- <clw>name</clw> has been raised from <clw>#</clw> to <clw>#</clw>, above <clw>name</clw> and below <clw>name</clw></p> -->
-			<!-- lower level: <p class="cl">- <clw>name</clw> has been lowered from <clw>#</clw> to <clw>#</clw>, above <clw>name</clw> and below <clw>name</clw></p> -->
-			<!-- swap levels: <p class="cl">- <clw>name</clw> and <clw>name</clw> have been swapped, with <clw>name</clw> now sitting above at <clw>#</clw></p> -->
-			<!-- delete level: <p class="cl">- <clw>name</clw> have been removed</p> --> 
-
-                    <main style="display: flex; flex-direction: column; align-items: left; gap: 24px; text-align: left; overflow: hidden; overflow-y: auto; max-height: 300px; width: 700px; border: 3px solid var(--color-primary); border-radius: 5px;">
-            			<div style="display: flex; flex-direction: column; align-items: left; gap: 24px; overflow: visible; margin-left: 10px; margin-top: 12px">
-                            <h2>12/10/26</h2>
-                            <p class="cl">- <span class="clw">Util Shall Conquer</span> has been placed at <span class="clw">#123</span></p>
-                            <p class="cl">- <span class="clw">CBF LEAK</span> has been placed at <span class="clw">#108</span></p>
-                            <p class="cl">- <span class="clw">Nessus D (Jitter)</span> has been placed at <span class="clw">#60</span></p>
-                            <p class="cl">- <span class="clw">G R I E F</span> has been placed at <span class="clw">#27</span></p>
-                            <p class="cl">- <span class="clw">Mewhendelgadocapgun</span> has been placed at <span class="clw">#6</span></p>
-                            <p class="cl">- <span class="clw">shitty worldcup wallahi bro</span> has been placed at <span class="clw">#523</span></p>
-                            <h2>12/9/26</h2>
-                            <p class="cl">- <span class="clw">Unnamed evnado</span> has been placed at <span class="clw">#67</span></p>
-                            <p class="cl">- <span class="clw">rap god rake</span> has been placed at <span class="clw">#147</span></p>
-                            <p class="cl">- <clw>Delgados Demise</clw> has been raised from <clw>#2</clw> to <clw>#1</clw>, above <clw>Fuel The Fire</clw></p>
-                            <h2>7/5/26</h2>
-                            <p class="cl">- <span class="clw">The Immortal Tink (Ludwig)</span> has been placed at <span class="clw">#1</span></p>
-                            <p class="cl">- <span class="clw">hurtful level b</span> has been placed at <span class="clw">#7</span></p>
-                            <p class="cl">- <span class="clw">The Emerald Tink (Ludwig)</span> has been placed at <span class="clw">#12</span></p>
-                            <p class="cl">- <span class="clw">Hellcat Tutorial III</span> has been placed at <span class="clw">#21</span></p>
-                             <p class="cl">- <span class="clw">Unnerfed The Big Christmas</span> has been placed at <span class="clw">#36</span></p>
-							<p class="cl">hello changelog!</p>
-				</div>
-        			</main>
+                    <main class="changelog-history">
+                        <div v-for="group in changelog" :key="group.date">
+                            <h2>{{ formatChangelogDate(group.date) }}</h2>
+                            <p v-for="change in group.changes" :key="change.id" class="cl">
+                                - <span class="clw">{{ change.level }}</span><span v-if="change.type === 'moved'">&nbsp;moved from <span class="clw">#{{ change.from }}</span> to <span class="clw">#{{ change.to }}</span></span>
+                                <span v-else-if="change.type === 'placed'">&nbsp;has been placed at <span class="clw">#{{ change.to }}</span></span>
+                                <span v-else>&nbsp;has been removed from <span class="clw">#{{ change.from }}</span></span>
+                            </p>
+                        </div>
+                        <p v-if="changelog.length === 0" class="cl">No list changes have been recorded yet.</p>
+                    </main>
                 </div>
             </div>
             <div class="meta-container">
@@ -243,6 +224,7 @@ export default {
         list: [],
         totalLevels: 0,
         editors: [],
+        changelog: [],
         loading: true,
         loadingMore: false,
         selected: null,
@@ -425,6 +407,12 @@ export default {
                 fetchListPage(0),
                 fetchEditors(),
             ]);
+            try {
+                this.changelog = await fetchChangelog();
+            } catch (error) {
+                console.error("Failed to load changelog.", error);
+                this.errors.push(`Failed to load changelog: ${error.message || "Invalid changelog data."}`);
+            }
             const listName = new URLSearchParams(document.location.search).get("list");
             const isMainList = !["challenge", "nsgdc", "maybenew"].includes(listName);
             this.list = firstPage.list;
@@ -502,6 +490,19 @@ export default {
         ) {
             throw new Error("Top #1 history data is invalid.");
         }
+    },
+    formatChangelogDate(date) {
+        const parsedDate = new Date(`${date}T00:00:00Z`);
+        if (!Number.isFinite(parsedDate.getTime())) {
+            return date;
+        }
+
+        return parsedDate.toLocaleDateString("en-US", {
+            day: "numeric",
+            month: "numeric",
+            timeZone: "UTC",
+            year: "2-digit",
+        });
     },
     topOneTimer(path) {
         if (!this.topOneHistory || !path) {

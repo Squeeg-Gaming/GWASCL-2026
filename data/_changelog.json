@@ -1,0 +1,115 @@
+[
+  {
+    "date": "2026-12-10",
+    "changes": [
+      {
+        "id": "manual:2026-12-10:util-shall-conquer",
+        "type": "placed",
+        "level": "Util Shall Conquer",
+        "from": null,
+        "to": 123
+      },
+      {
+        "id": "manual:2026-12-10:cbf-leak",
+        "type": "placed",
+        "level": "CBF LEAK",
+        "from": null,
+        "to": 108
+      },
+      {
+        "id": "manual:2026-12-10:nessus-d-jitter",
+        "type": "placed",
+        "level": "Nessus D (Jitter)",
+        "from": null,
+        "to": 60
+      },
+      {
+        "id": "manual:2026-12-10:g-r-i-e-f",
+        "type": "placed",
+        "level": "G R I E F",
+        "from": null,
+        "to": 27
+      },
+      {
+        "id": "manual:2026-12-10:mewhendelgadocapgun",
+        "type": "placed",
+        "level": "Mewhendelgadocapgun",
+        "from": null,
+        "to": 6
+      },
+      {
+        "id": "manual:2026-12-10:shitty-worldcup-wallahi-bro",
+        "type": "placed",
+        "level": "shitty worldcup wallahi bro",
+        "from": null,
+        "to": 523
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "changes": [
+      {
+        "id": "manual:2026-12-09:unnamed-evnado",
+        "type": "placed",
+        "level": "Unnamed evnado",
+        "from": null,
+        "to": 67
+      },
+      {
+        "id": "manual:2026-12-09:rap-god-rake",
+        "type": "placed",
+        "level": "rap god rake",
+        "from": null,
+        "to": 147
+      },
+      {
+        "id": "manual:2026-12-09:delgados-demise",
+        "type": "moved",
+        "level": "Delgados Demise",
+        "from": 2,
+        "to": 1
+      }
+    ]
+  },
+  {
+    "date": "2026-07-05",
+    "changes": [
+      {
+        "id": "manual:2026-07-05:immortal-tink",
+        "type": "placed",
+        "level": "The Immortal Tink (Ludwig)",
+        "from": null,
+        "to": 1
+      },
+      {
+        "id": "manual:2026-07-05:hurtful-level-b",
+        "type": "placed",
+        "level": "hurtful level b",
+        "from": null,
+        "to": 7
+      },
+      {
+        "id": "manual:2026-07-05:emerald-tink",
+        "type": "placed",
+        "level": "The Emerald Tink (Ludwig)",
+        "from": null,
+        "to": 12
+      },
+      {
+        "id": "manual:2026-07-05:hellcat-tutorial-iii",
+        "type": "placed",
+        "level": "Hellcat Tutorial III",
+        "from": null,
+        "to": 21
+      },
+      {
+        "id": "manual:2026-07-05:unnerfed-big-christmas",
+        "type": "placed",
+        "level": "Unnerfed The Big Christmas",
+        "from": null,
+        "to": 36
+      }
+    ]
+  }
+]

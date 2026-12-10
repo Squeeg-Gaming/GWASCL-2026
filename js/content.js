@@ -257,6 +257,20 @@ export async function fetchEditors() {
   }
 }
 
+export async function fetchChangelog() {
+  const response = await fetch(`${dir}/_changelog.json`);
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}.`);
+  }
+
+  const changelog = await response.json();
+  if (!Array.isArray(changelog)) {
+    throw new Error("Changelog data is not an array.");
+  }
+
+  return changelog;
+}
+
 export async function fetchSwagger() {
   try {
     const swaggerResults = await fetch(`${dir}/_players.json`);
