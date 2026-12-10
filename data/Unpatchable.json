@@ -68,6 +68,12 @@
             "link": "https://www.youtube.com/@Aquatic-SGD",
             "hz": "240",
             "percent": 100
-                       }
+                       },
+       {
+            "user": "evnado",
+            "link": "https://youtube.com/shorts/Hzd3lW2mmdI?feature=share",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
