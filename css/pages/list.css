@@ -71,6 +71,10 @@
 .page-list .list .level button:hover {
     background-color: var(--color-background-hover);
 }
+.page-list .list .level .top-one-tenure {
+    display: block;
+    margin-top: 0.25rem;
+}
 .page-list .list .level.active button {
     border: 3px solid var(--color-primary);
     background-color: var(--color-primary);

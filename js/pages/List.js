@@ -36,6 +36,9 @@ export default {
                                         <span class="type-label-lg
                                         ">{{ item.level?.name || \`Error (\${item.err}.json)\` }}</span>
                                         <span class="type-label-sm">Verified by {{ item.level?.verifier }}</span>
+                                        <span v-if="item.level && topOneTimer(item.level.path)" class="type-label-sm top-one-tenure">
+                                            {{ topOneTimer(item.level.path) }}
+                                        </span>
                                     </button>
                                 </td>
                     </tr>
@@ -248,6 +251,9 @@ export default {
         searchQuery: '',
         ii: 0,
         blt: 0,
+        topOneHistory: null,
+        currentTime: Date.now(),
+        topOneTimerInterval: null,
         errors: [],
         roleIconMap,
         store,
@@ -400,9 +406,31 @@ export default {
                 fetchListPage(0),
                 fetchEditors(),
             ]);
+            const listName = new URLSearchParams(document.location.search).get("list");
+            const isMainList = !["challenge", "nsgdc", "maybenew"].includes(listName);
             this.list = firstPage.list;
             this.totalLevels = firstPage.total;
             this.editors = editors;
+            if (isMainList) {
+                try {
+                    const response = await fetch("/data/_top1-history.json");
+                    if (!response.ok) {
+                        throw new Error(`Could not load top #1 history (HTTP ${response.status}).`);
+                    }
+                    const topOneHistory = await response.json();
+                    this.validateTopOneHistory(topOneHistory);
+                    if (firstPage.list[0]?.[0]?.path !== topOneHistory.current.path) {
+                        throw new Error("Top #1 history does not match the first ranked level.");
+                    }
+                    this.topOneHistory = topOneHistory;
+                    this.topOneTimerInterval = setInterval(() => {
+                        this.currentTime = Date.now();
+                    }, 1000);
+                } catch (error) {
+                    console.error("Failed to load top #1 history.", error);
+                    this.errors.push(`Failed to load top #1 timer: ${error.message || "Invalid history data."}`);
+                }
+            }
 
             this.errors.push(
                 ...this.list
@@ -439,7 +467,42 @@ export default {
             this.loading = false;
         }
     },
+    beforeUnmount() {
+        clearInterval(this.topOneTimerInterval);
+    },
     methods: {
+    validateTopOneHistory(history) {
+        if (
+            !history ||
+            typeof history !== "object" ||
+            !history.current ||
+            typeof history.current.path !== "string" ||
+            !history.current.path.trim() ||
+            typeof history.current.since !== "string" ||
+            !Number.isFinite(Date.parse(history.current.since))
+        ) {
+            throw new Error("Top #1 history data is invalid.");
+        }
+    },
+    topOneTimer(path) {
+        if (!this.topOneHistory || !path) {
+            return "";
+        }
+
+        const formatDuration = (milliseconds) => {
+            const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+            const days = Math.floor(seconds / 86400);
+            const hours = Math.floor((seconds % 86400) / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const remainingSeconds = seconds % 60;
+            return `${days}d ${hours}h ${minutes}m ${remainingSeconds}s`;
+        };
+        const current = this.topOneHistory.current;
+        if (current.path === path) {
+            return `#1 for ${formatDuration(this.currentTime - Date.parse(current.since))}`;
+        }
+        return "";
+    },
     async loadMore() {
         if (this.loadingMore || this.list.length >= this.totalLevels) {
             return false;

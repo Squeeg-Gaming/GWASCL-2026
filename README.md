@@ -42,6 +42,12 @@ What are some common reasons for the website not loading?
 
 ## More Coming Soon!
 
+## Top #1 Timer
+
+The main list's #1 tenure is configured in `data/_top1-history.json`. When #1
+changes, set `current` to the new level's list path and its `since` timestamp.
+Timestamps should include their timezone.
+
 ## Repo Maintainers:
 
 - Prometheus
