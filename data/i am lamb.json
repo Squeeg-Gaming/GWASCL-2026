@@ -86,6 +86,12 @@
         "link": "https://discord.com/channels/1420111313220403444/1504280894146609323/1504280894146609323",
             "hz": "60",
             "percent": 100
-                }
+                },
+        {
+            "user": "evnado",
+            "link": "https://youtu.be/ElPkwvUj-X8",
+            "hz": 60,
+            "percent": 100
+        }
     ]
 }
