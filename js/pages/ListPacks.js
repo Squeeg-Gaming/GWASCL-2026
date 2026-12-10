@@ -7,6 +7,18 @@ const packDefinitions = [
         levels: ['Minusspam', 'alexspam', 'Sod', 'Jew'],
     },
     {
+        name: 'Basics Pack 1',
+        levels: ['daquavious II', 'gets easier', '30cc', 'loooookkk beat this'],
+    },
+    {
+        name: 'Basics Pack 2',
+        levels: ['tung spam', '32 fps spam real', 'kai gave me aids', 'just like in the movies'],
+    },
+    {
+        name: 'Basics Pack 3',
+        levels: ['Bobsfall', 'Antawhatica', 'Pretender To The Throne', 'we love wave control'],
+    },
+    {
         name: 'Tink pack',
         levels: ['The Big Tink', 'The Inverse Tink', 'The Dark Tink'],
     },
@@ -33,6 +45,10 @@ const packDefinitions = [
     {
         name: 'Tink Pack 7',
         levels: ['The Weird Tink', 'Unnerfed The Absolute Tink', 'the SPEEDY tink'],
+    },
+    {
+        name: 'SCL Classics pack',
+        levels: ['efn', 'qsl easy', 'Crescent', 'Cataclysmic Bob'],
     },
     {
         name: 'Evnado slop pack',
@@ -143,12 +159,28 @@ const packDefinitions = [
         levels: ['Aint Doin (Ludwig)', 'Salami Slap v2 (Ludwig)', 'Je Never Clear (Ludwig)', 'balloonboi esque lvl (Ludwig)'],
     },
     {
+        name: 'Butterflys Wings',
+        levels: ['Butterfly Spam', 'Butterfly Spam 2', 'Cowboy Butterfly Anthem', 'Butterfly Legend'],
+    },
+    {
         name: 'BBC pack',
         levels: ['Hammer of BBC', 'BBC REDUX', 'The Master of BBC', 'The Love of BBC'],
     },
     {
         name: 'BBC pack 2',
         levels: ['The Champion of BBC', 'Return To BBC', 'inst adam bbc', 'Appeal to BBC'],
+    },
+    {
+        name: 'Spam Legend Pack',
+        levels: ['Spam Legend', 'Spam Legend x0', 'Triple Spam Legend', 'Sextuple Spam Legend'],
+    },
+    {
+        name: 'Spam Legend Pack 2',
+        levels: ['Septuple Spam Legend', 'octuple spam legend', 'dectuple spam legend', 'Spam Legend x12'],
+    },
+    {
+        name: 'Combo pack',
+        levels: ['ULTRA GOOBER PEPINO', 'The Witch Queen', 'River Cocytus'],
     },
     {
         name: 'Goober pack',
@@ -179,16 +211,36 @@ const packDefinitions = [
         levels: ['Unnerfed The Abyss', 'Forgotten Forethought', '𝐵𝓁𝒶𝒸𝓀 𝐹𝓇𝒾𝒹𝒶𝓎'],
     },
     {
-        name: 'Mastery Pack',
-        levels: ['SAKUPEN SPAM (jitter)', 'Perfection Rarity', 'LGT', 'jiter contrel', 'Camman18 Spam'],
+        name: 'The SomeDude Trilogy',
+        levels: ['the big black', 'The Deep Dark', 'The Absolute Abyss'],
     },
     {
         name: 'Tower Takeover',
         levels: ['Tower C', 'Tower B', 'Tower Cart'],
     },
     {
+        name: 'Mastery Pack',
+        levels: ['SAKUPEN SPAM (jitter)', 'Perfection Rarity', 'LGT', 'jiter contrel', 'Camman18 Spam'],
+    },
+    {
+        name: 'The Kings Pack',
+        levels: ['the king of speed alternating', 'the king of cp', 'je is a king', 'Let king Usagi talk'],
+    },
+    {
         name: 'Salami Pack',
         levels: ['Salami Slap v2 (Ludwig)', 'Salami Slap Jitter', 'Salami Slap V2'],
+    },
+    {
+        name: 'Sunrise Pack',
+        levels: ['No Lieeee', 'no lieee v2', 'No Lieee v3 FR', 'Rise Up'],
+    },
+    {
+        name: 'Rose Pack',
+        levels: ['Roses', 'Garden of Roses', 'rose is so pretty (Jitter)', 'rose so pretty'],
+    },
+    {
+        name: 'Fate Pack',
+        levels: ['Dark Conviction', 'Black Corridor', 'tapdot33 challenge', 'tortore corridor'],
     },
     {
         name: 'The Destiny Pack',
@@ -197,6 +249,18 @@ const packDefinitions = [
     {
         name: 'Super Jitter Pack',
         levels: ['Fuel The Fire', 'Not like i like you', 'AP-Mars Deal Dough', 'Frozen Tears'],
+    },
+    {
+        name: 'The Hate Pack',
+        levels: ['I Fucking Hate Redvines', 'I FUCKING HATE MOUNDS BARS', 'I hate firetrucks', 'i really hate you'],
+    },
+    {
+        name: 'Scroll Pack',
+        levels: ['Chevy Corola Manual', 'GreenBean C', 'impossible spam', 'Nessus F'],
+    },
+    {
+        name: 'Love Pack',
+        levels: ['areyouinlove', 'Lovely Spam', 'IDK i love Crescent', 'i love firetrucks (LIP)'],
     },
     ];
 
