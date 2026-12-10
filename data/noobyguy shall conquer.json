@@ -8,5 +8,11 @@
     "percentToQualify": "100",
     "password": "Rake/CBF",
     "records": [
+        {
+                "user": "happykitty911",
+            "link": "https://youtu.be/bla4YX0Hh0?si=XgflvEEJY4cAXCSl",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
