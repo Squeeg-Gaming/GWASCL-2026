@@ -8,5 +8,11 @@
     "percentToQualify": "100",
     "password": "Jitterrake/CBF",
     "records": [
+        {
+            "user": "evnado",
+            "link": "https://youtu.be/jOacoC6UZ2Y",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
