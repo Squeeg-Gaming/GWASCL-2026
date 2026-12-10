@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Jitter/240",
     "records": [
+                                {
+        "user": "evnado",
+        "link": "https://youtu.be/cq22rmww7ew",
+        "hz": "240",
+        "percent": 100
+        }
     ]
 }
