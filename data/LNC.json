@@ -20,6 +20,12 @@
             "percent": 100,
             "hz": 240
   
+        },
+    {
+            "user": "evnado",
+            "link": "https://youtu.be/aDguNNqSdT4",
+            "hz": 240,
+            "percent": 100
         }
     ]
 }
