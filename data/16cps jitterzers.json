@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Jitter/CBF",
     "records": [
+        {
+            "user": "evnado",
+            "link": "https://youtube.com/shorts/MVHWVmIe4Uk?feature=share",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
