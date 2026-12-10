@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Altjitter/240",
     "records": [
+        {
+            "user": "evnado",
+            "link": "https://youtu.be/-RPczv_lrFA",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }
