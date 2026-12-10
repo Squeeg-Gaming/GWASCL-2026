@@ -167,6 +167,13 @@ export default {
 
                     <main style="display: flex; flex-direction: column; align-items: left; gap: 24px; text-align: left; overflow: hidden; overflow-y: auto; max-height: 300px; width: 700px; border: 3px solid var(--color-primary); border-radius: 5px;">
             			<div style="display: flex; flex-direction: column; align-items: left; gap: 24px; overflow: visible; margin-left: 10px; margin-top: 12px">
+                            <h2>12/10/26</h2>
+                            <p class="cl">- <span class="clw">Util Shall Conquer</span> has been placed at <span class="clw">#123</span></p>
+                            <p class="cl">- <span class="clw">CBF LEAK</span> has been placed at <span class="clw">#108</span></p>
+                            <p class="cl">- <span class="clw">Nessus D (Jitter)</span> has been placed at <span class="clw">#60</span></p>
+                            <p class="cl">- <span class="clw">G R I E F</span> has been placed at <span class="clw">#27</span></p>
+                            <p class="cl">- <span class="clw">Mewhendelgadocapgun</span> has been placed at <span class="clw">#6</span></p>
+                            <p class="cl">- <span class="clw">shitty worldcup wallahi bro</span> has been placed at <span class="clw">#523</span></p>
                             <h2>12/9/26</h2>
                             <p class="cl">- <span class="clw">Unnamed evnado</span> has been placed at <span class="clw">#67</span></p>
                             <p class="cl">- <span class="clw">rap god rake</span> has been placed at <span class="clw">#147</span></p>
