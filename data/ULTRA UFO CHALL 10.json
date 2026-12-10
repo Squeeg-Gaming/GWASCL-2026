@@ -63,6 +63,12 @@
             "link": "https://youtube.com/live/qsULRwDB7vU",
             "percent": 100,
             "hz": "240"
+        },
+        {
+            "user": "evnado",
+            "link": "https://youtu.be/CXptB9uFsXE",
+            "hz": 240,
+            "percent": 100
         }
     ]
 }
