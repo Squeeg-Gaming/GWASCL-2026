@@ -193,28 +193,28 @@ export default {
                         Record submission:
                     </h3>
                     <p>
-                        - Achieved the record without using hacks, if you are blacklisted we may request to see your settings or mods
+                        - Achieved the record without using hacks. CBF and physics bypass are allowed. (Handcam is optional, but advised for methods with low audio like Hyperwig and Jitter). Use of bots or autoclickers will result in being placed on the player blacklist unless they can prove to us that they are trustworthy
                     </p>
                     <p>
-                        - Beat levels with the required methods/FPS
+                        - levels must be beaten with the method/fps they were verified with, If a challenge shows a method that says "No RT", that means rapid trigger must be off when you complete that level. Must show proof that you did have it disabled during the completion attempt.
                     </p>
                     <p>
-                        - Use of bots or autoclickers will result in being placed on the player blacklist unless they can prove to us that they are trustworthy
+                        - The maximum overtap allowed for Rake is 7.5/6 if you use 3 fingers 1 hand 2 keys, or 3.75/3 if you use 6 fingers 2 hands 2 keys
                     </p>
                     <p>
-                        - If a mod asks you for raw footage or to proof stream, be prepared to comply
+                        - Uncapped devices have a debounce delay of 10ms or less, please also double check that the CPS cap mod is off before playing frame aligned/uncapped challenges
                     </p>
                     <h3 style="font-weight: 550;">
                         Level requirement:
                     </h3>
                     <p>
-                        - Decoration is not required, but don't repeatedly submit slop or your levels will be denied
+                        - Decoration is not required, but don't repeatedly submit slop or your levels will be denied. Boring remakes will be denied unless they are part of an inside joke in the Discord server
                     </p>
                     <p>
-			- Levels must be made on Real GD, submit SGD levels to the Definitive Demon List
+			- levels do not have a time limit, make them as short or as long as you want. 
                     </p>
                     <p>
-                        - Boring remakes will be denied unless they are part of an inside joke
+                        - Levels must require at LEAST an average of 8.5 CPS to qualify as a "spam challenge"
                     </p>
                 </div>
             </div>
