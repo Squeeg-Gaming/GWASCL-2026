@@ -79,6 +79,12 @@
             "link": "https://youtu.be/XyjbwxSV8RQ?si=H6FAkqEaznvP-9Fq",
             "hz": 240,
             "percent": 100
+                                        },
+                                        {
+                                            "user": "wShock",
+                                            "link": "https://www.youtube.com/watch?v=4PnUfYhbDDM",
+                                            "percent": 100,
+                                            "hz": "CBF"
         }
     ]
 }
