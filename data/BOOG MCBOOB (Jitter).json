@@ -8,7 +8,13 @@
     "percentToQualify": "100",
     "password": "Jitter/CBF",
    "records": [
-                                                                                                                                                                                                              {
+        {
+            "user": "CrazyBlu3",
+            "link": "https://medal.tv/games/geometry-dash/clips/o01TGYRIbwiKrCZ58?invite=cr-MSxIa2YsNDcxMzE5MDkx",
+            "hz": "CBF",
+            "percent": 100
+        },
+        {
             "user": "evnado",
             "link": "https://youtu.be/RuHjL9_88DI",
             "hz": 240,
