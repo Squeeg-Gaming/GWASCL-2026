@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-11",
+    "changes": [
+      {
+        "id": "2a0bcf8057d55cb19bb4c56538c56f40c31f9a79:Triangulum",
+        "type": "moved",
+        "level": "Triangulum",
+        "from": 5,
+        "to": 4,
+        "date": "2026-12-11"
+      }
+    ]
+  },
+  {
     "date": "2026-12-10",
     "changes": [
       {
