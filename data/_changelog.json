@@ -9,6 +9,30 @@
         "from": 5,
         "to": 4,
         "date": "2026-12-11"
+      },
+      {
+        "id": "d4e33fcab915a27cd1f11ec09cb76de3393cb74f:Sonic 3D Blast",
+        "type": "moved",
+        "level": "Sonic 3D Blast",
+        "from": 17,
+        "to": 21,
+        "date": "2026-12-11"
+      },
+      {
+        "id": "d4e33fcab915a27cd1f11ec09cb76de3393cb74f:Artemis Rake",
+        "type": "moved",
+        "level": "Artemis Rake",
+        "from": 21,
+        "to": 17,
+        "date": "2026-12-11"
+      },
+      {
+        "id": "d4e33fcab915a27cd1f11ec09cb76de3393cb74f:Filler Tutorial",
+        "type": "placed",
+        "level": "Filler Tutorial",
+        "from": null,
+        "to": 36,
+        "date": "2026-12-11"
       }
     ]
   },
