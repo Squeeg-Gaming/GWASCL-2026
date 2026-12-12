@@ -8,5 +8,11 @@
     "percentToQualify": "100",
     "password": "K55/300FPS/66.67FPS/100FPS",
     "records": [
+        {
+            "user": "evnado",
+            "link": "https://youtu.be/G3nc2JdskwU",
+            "hz": 300,
+            "percent": 100
+        }
     ]
 }
