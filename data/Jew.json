@@ -86,7 +86,7 @@
             "link": "https://youtu.be/ttV96RgVk8I",
             "hz": "60",
             "percent": 100
-         },
+        },
         {
             "user": "rx1nfall",
             "link": "https://youtu.be/1VWVPECW4tY",
@@ -236,6 +236,12 @@
             "link": "https://medal.tv/games/geometry-dash/clips/o6Xo6F73vX0ID5mD7?invite=cr-MSxsRnIsMTAyMzE5NDEyNg",
             "percent": 100,
             "hz": "CBF"
+        },
+        {
+            "user": "CrazyBlu3",
+            "link": "https://youtu.be/-X1EGc1gjsE",
+            "hz": 240,
+            "percent": 100
         }
     ]
 }

@@ -92,6 +92,12 @@
             "link": "https://www.youtube.com/@Aquatic-SGD",
             "hz": "240",
             "percent": 100
-                        }
+                        },
+        {
+            "user": "CrazyBlu3",
+            "link": "https://youtu.be/-X1EGc1gjsE",
+            "hz": 240,
+            "percent": 100
+        }
     ]
 }

@@ -9,6 +9,12 @@
     "password": "Singletap/Jitter/CBF",
     "records": [   
         {
+            "user": "CrazyBlu3",
+            "link": "https://youtu.be/-X1EGc1gjsE",
+            "hz": 240,
+            "percent": 100
+        },
+        {
             "user": "AstroGuy",
             "link": "https://www.youtube.com/watch?v=jkZ1wSpPl5Y",
             "hz": 240,
