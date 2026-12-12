@@ -3,6 +3,14 @@
     "date": "2026-12-11",
     "changes": [
       {
+        "id": "fc9df01e6d859df388c588d31c44e642d7f47572:Strokes Your Scalp Softly Staring Into Your Eyes Nya",
+        "type": "removed",
+        "level": "Strokes Your Scalp Softly Staring Into Your Eyes Nya",
+        "from": 1241,
+        "to": null,
+        "date": "2026-12-11"
+      },
+      {
         "id": "2a0bcf8057d55cb19bb4c56538c56f40c31f9a79:Triangulum",
         "type": "moved",
         "level": "Triangulum",
