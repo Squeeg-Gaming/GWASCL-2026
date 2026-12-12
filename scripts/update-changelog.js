@@ -83,6 +83,77 @@ function listChanges(previous, current, commit) {
   });
 }
 
+function deduplicateChanges(changes) {
+  const deduplicated = [];
+  const indexesByLevel = new Map();
+
+  for (const change of changes) {
+    const existingIndex = indexesByLevel.get(change.level);
+    if (existingIndex === undefined) {
+      indexesByLevel.set(change.level, deduplicated.length);
+      deduplicated.push({ ...change });
+      continue;
+    }
+
+    const existing = deduplicated[existingIndex];
+    const originalFrom = existing.from;
+    const finalTo = change.to;
+
+    if (originalFrom === null && finalTo === null) {
+      deduplicated.splice(existingIndex, 1);
+      for (const [level, index] of indexesByLevel) {
+        if (index > existingIndex) indexesByLevel.set(level, index - 1);
+      }
+      indexesByLevel.delete(change.level);
+      continue;
+    }
+
+    if (originalFrom === null) {
+      deduplicated[existingIndex] = {
+        ...change,
+        id: change.id,
+        type: "placed",
+        level: change.level,
+        from: null,
+        to: finalTo,
+      };
+      continue;
+    }
+
+    if (finalTo === null) {
+      deduplicated[existingIndex] = {
+        ...change,
+        id: change.id,
+        type: "removed",
+        level: change.level,
+        from: originalFrom,
+        to: null,
+      };
+      continue;
+    }
+
+    if (originalFrom === finalTo) {
+      deduplicated.splice(existingIndex, 1);
+      for (const [level, index] of indexesByLevel) {
+        if (index > existingIndex) indexesByLevel.set(level, index - 1);
+      }
+      indexesByLevel.delete(change.level);
+      continue;
+    }
+
+    deduplicated[existingIndex] = {
+      ...change,
+      id: change.id,
+      type: "moved",
+      level: change.level,
+      from: originalFrom,
+      to: finalTo,
+    };
+  }
+
+  return deduplicated;
+}
+
 if (!before || !after || /^0+$/.test(before)) {
   console.log("No prior list revision to compare; changelog was not changed.");
   process.exit(0);
@@ -117,6 +188,10 @@ for (const commit of commits) {
       group.changes.push(change);
     }
   }
+}
+
+for (const group of groupsByDate.values()) {
+  group.changes = deduplicateChanges(group.changes);
 }
 
 const updatedChangelog = [...groupsByDate.values()]

@@ -96,11 +96,12 @@
         "to": 6
       },
       {
-        "id": "manual:2026-12-10:shitty-worldcup-wallahi-bro",
+        "id": "fc9df01e6d859df388c588d31c44e642d7f47572:shitty worldcup wallahi bro",
         "type": "placed",
         "level": "shitty worldcup wallahi bro",
         "from": null,
-        "to": 523
+        "to": 525,
+        "date": "2026-12-10"
       },
       {
         "id": "fc9df01e6d859df388c588d31c44e642d7f47572:dont even last spam rake",
@@ -1844,14 +1845,6 @@
         "level": "somedude demise",
         "from": 523,
         "to": 524,
-        "date": "2026-12-10"
-      },
-      {
-        "id": "fc9df01e6d859df388c588d31c44e642d7f47572:shitty worldcup wallahi bro",
-        "type": "moved",
-        "level": "shitty worldcup wallahi bro",
-        "from": 524,
-        "to": 525,
         "date": "2026-12-10"
       },
       {
@@ -9220,22 +9213,6 @@
         "level": "Trevbors Anguish",
         "from": null,
         "to": 306,
-        "date": "2026-12-10"
-      },
-      {
-        "id": "fc9df01e6d859df388c588d31c44e642d7f47572:deviled eggs ",
-        "type": "placed",
-        "level": "deviled eggs ",
-        "from": null,
-        "to": 1232,
-        "date": "2026-12-10"
-      },
-      {
-        "id": "ed6b42a24731b6c483b125be042ad3a7015af4b3:deviled eggs ",
-        "type": "removed",
-        "level": "deviled eggs ",
-        "from": 1232,
-        "to": null,
         "date": "2026-12-10"
       },
       {
