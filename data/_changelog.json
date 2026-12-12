@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-12",
+    "changes": [
+      {
+        "id": "86b838e03a9f519c70b87c58d0cba01bd101db30:Strokes Your Scalp Softly Staring Into Your Eyes Nya",
+        "type": "removed",
+        "level": "Strokes Your Scalp Softly Staring Into Your Eyes Nya",
+        "from": 1242,
+        "to": null,
+        "date": "2026-12-12"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11",
     "changes": [
       {
