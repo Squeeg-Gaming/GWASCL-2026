@@ -9,6 +9,14 @@
         "from": 1242,
         "to": null,
         "date": "2026-12-12"
+      },
+      {
+        "id": "37e6a0e8eafada2f2c69a18bf4608e687af0203a:Gault of Vlass",
+        "type": "placed",
+        "level": "Gault of Vlass",
+        "from": null,
+        "to": 2,
+        "date": "2026-12-12"
       }
     ]
   },
