@@ -65,6 +65,14 @@
         "from": null,
         "to": 1222,
         "date": "2026-12-13"
+      },
+      {
+        "id": "456b806dafdbcdd3c6fa05f495209b2ad3ec07d9:Evnado Challenge",
+        "type": "placed",
+        "level": "Evnado Challenge",
+        "from": null,
+        "to": 20,
+        "date": "2026-12-13"
       }
     ]
   },
