@@ -1,18 +1,12 @@
 {
-    "id": 152830172,
-    "name": "evnado challenge",
-    "author": "evnado",
-    "creators": ["AstroGuy"],
-    "verifier": "AstroGuy",
-    "verification": "https://youtu.be/baJeWxPtYLo",
-    "percentToQualify": 100,
-    "password": "Rake/CBF",
+    "id": 152474863,
+    "name": "Evnado Challenge",
+    "author": "ThereforeeIAM",
+    "creators": ["ThereforeeIAM"],
+    "verifier": "evnado",
+    "verification": "https://youtu.be/WsRsJcs02-4",
+    "percentToQualify": "100",
+    "password": "Rake/240",
     "records": [
-                {
-        "user": "evnado",
-        "link": "https://youtu.be/X1lrYzAG3LY?si=0vKaOwY_zq1xsWQw",
-        "hz": "CBF",
-        "percent": 100
-        }
     ]
 }
