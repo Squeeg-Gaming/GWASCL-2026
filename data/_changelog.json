@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-14",
+    "changes": [
+      {
+        "id": "432d319e6090e898b1deddba47c07ed73e22be72:Evnando Deal Do",
+        "type": "placed",
+        "level": "Evnando Deal Do",
+        "from": null,
+        "to": 2,
+        "date": "2026-12-14"
+      }
+    ]
+  },
+  {
     "date": "2026-12-13",
     "changes": [
       {
