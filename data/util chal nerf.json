@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Alternating/CBF",
     "records": [
+        {    
+            "user": "evnado",
+            "link": "https://youtu.be/vCE6a3LdfTk",
+            "hz": "240",
+            "percent": 100
+                        }
     ]
 }
