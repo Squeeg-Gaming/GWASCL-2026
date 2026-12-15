@@ -26,7 +26,19 @@
             "link": "https://discord.com/channels/1420111313220403444/1491823933605806210/threads/1498668625777786890",
             "hz": 240,
             "percent": 100
-        }
+        },
+        {    
+            "user": "Util",
+            "link": "",
+            "hz": "240",
+            "percent": 100
+                        },
+        {    
+            "user": "evnado",
+            "link": "",
+            "hz": "240",
+            "percent": 100
+                        }
     
     ]
 }
