@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Alternating/30FPS",
     "records": [
+        {    
+            "user": "evnado",
+            "link": "",
+            "hz": "240",
+            "percent": 100
+                        }
     ]
 }
