@@ -19,6 +19,12 @@
             "link": "https://www.youtube.com/live/HaPEy-48-eE",
             "hz": 240,
             "percent": 100
-     }
+     },
+        {    
+            "user": "evnado",
+            "link": "https://youtu.be/B7JP4IMbzs4",
+            "hz": "240",
+            "percent": 100
+                        }
     ]
 }
