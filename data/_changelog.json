@@ -1,5 +1,90 @@
 [
   {
+    "date": "2026-12-15",
+    "changes": [
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:areyouinlove",
+        "type": "moved",
+        "level": "areyouinlove",
+        "from": 440,
+        "to": 445,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:Sonic Spam (CBF Alternating)",
+        "type": "moved",
+        "level": "Sonic Spam (CBF Alternating)",
+        "from": 510,
+        "to": 546,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:bRAKEcore",
+        "type": "moved",
+        "level": "bRAKEcore",
+        "from": 1445,
+        "to": 1447,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:very evil pepino",
+        "type": "placed",
+        "level": "very evil pepino",
+        "from": null,
+        "to": 346,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:testfoldrr (blightedcoconut)",
+        "type": "placed",
+        "level": "testfoldrr (blightedcoconut)",
+        "from": null,
+        "to": 441,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:The Spam of All Time (Look502)",
+        "type": "placed",
+        "level": "The Spam of All Time (Look502)",
+        "from": null,
+        "to": 487,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:choripan (UNCAPPED)",
+        "type": "placed",
+        "level": "choripan (UNCAPPED)",
+        "from": null,
+        "to": 575,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:Controlled Chaos",
+        "type": "placed",
+        "level": "Controlled Chaos",
+        "from": null,
+        "to": 655,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:k55 9tn challenge (UNCAPPED)",
+        "type": "placed",
+        "level": "k55 9tn challenge (UNCAPPED)",
+        "from": null,
+        "to": 676,
+        "date": "2026-12-15"
+      },
+      {
+        "id": "b6da917c9f79f6805f0e307e9ed876158f488ecf:Unnerfed Altermatter",
+        "type": "placed",
+        "level": "Unnerfed Altermatter",
+        "from": null,
+        "to": 1448,
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  {
     "date": "2026-12-14",
     "changes": [
       {
