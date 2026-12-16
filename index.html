@@ -47,20 +47,30 @@
                 <p style="margin-top: 15px;">v2.0.0</p>
             </div>
             <nav class="nav">
-                <router-link class="nav__tab" to="/">
-                    <span class="type-label-lg">List</span>
+                <router-link to="/" custom v-slot="{ href, isActive }">
+                    <a :href="href" :class="['nav__tab', { 'router-link-active': isActive }]" @click.prevent="navigateToTab('/')">
+                        <span class="type-label-lg">List</span>
+                    </a>
                 </router-link>
-                <router-link class="nav__tab" to="/leaderboard">
-                    <span class="type-label-lg">Leaderboard</span>
+                <router-link to="/leaderboard" custom v-slot="{ href, isActive }">
+                    <a :href="href" :class="['nav__tab', { 'router-link-active': isActive }]" @click.prevent="navigateToTab('/leaderboard')">
+                        <span class="type-label-lg">Leaderboard</span>
+                    </a>
                 </router-link>
-                <router-link class="nav__tab" to="/packs">
-                    <span class="type-label-lg">Packs</span>
+                <router-link to="/packs" custom v-slot="{ href, isActive }">
+                    <a :href="href" :class="['nav__tab', { 'router-link-active': isActive }]" @click.prevent="navigateToTab('/packs')">
+                        <span class="type-label-lg">Packs</span>
+                    </a>
                 </router-link>
-                <router-link class="nav__tab" to="/roulette">
-                    <span class="type-label-lg">Roulette</span>
+                <router-link to="/roulette" custom v-slot="{ href, isActive }">
+                    <a :href="href" :class="['nav__tab', { 'router-link-active': isActive }]" @click.prevent="navigateToTab('/roulette')">
+                        <span class="type-label-lg">Roulette</span>
+                    </a>
                 </router-link>
-                <router-link class="nav__tab nav__tab--daily" to="/daily">
-                    <span class="type-label-lg">Daily</span>
+                <router-link to="/daily" custom v-slot="{ href, isActive }">
+                    <a :href="href" :class="['nav__tab nav__tab--daily', { 'router-link-active': isActive }]" @click.prevent="navigateToTab('/daily')">
+                        <span class="type-label-lg">Daily</span>
+                    </a>
                 </router-link>
                 <div class="nav__actions">
                     <button
@@ -89,5 +99,8 @@
             </nav>
         </header>
         <router-view :class="{ dark: store.dark, 'darker': store.darker }"></router-view>
+        <div v-if="easterEggVisible" class="easter-egg" role="presentation">
+            <img src="/assets/didi.jpg" alt="" />
+        </div>
     </body>
 </html>

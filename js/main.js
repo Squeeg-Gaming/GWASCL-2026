@@ -24,7 +24,21 @@ export const store = Vue.reactive({
     },
 });
 const app = Vue.createApp({
-    data: () => ({ store }),
+    data: () => ({ store, easterEggVisible: false }),
+    methods: {
+        navigateToTab(path) {
+            if (Math.random() < 1 / 1000) {
+                this.easterEggVisible = true;
+                window.setTimeout(() => {
+                    this.easterEggVisible = false;
+                    this.$router.push(path);
+                }, 10000);
+                return;
+            }
+
+            this.$router.push(path);
+        },
+    },
 });
 const router = VueRouter.createRouter({
     history: VueRouter.createWebHashHistory(),
