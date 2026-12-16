@@ -16,6 +16,9 @@
 .nav .nav__tab:hover {
     border-color: var(--color-on-primary);
 }
+.nav .nav__tab--daily span {
+    color: #ffd700;
+}
 .nav .nav__actions {
     flex: 1;
     display: flex;

@@ -1,0 +1,71 @@
+.page-daily {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.page-daily .daily-content {
+    width: min(100%, 42rem);
+}
+
+.page-daily h1 {
+    margin-bottom: 0.5rem;
+}
+
+.page-daily .daily-date {
+    color: #888;
+}
+
+.page-daily .daily-countdown {
+    margin: 1rem 0 2rem;
+    font-size: 1.1rem;
+}
+
+.page-daily .daily-countdown strong {
+    color: #ffd700;
+    font-variant-numeric: tabular-nums;
+}
+
+.page-daily .daily-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background-color: var(--color-primary);
+    border-radius: 1rem;
+}
+
+.page-daily .daily-thumbnail {
+    width: min(100%, 32rem);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.page-daily .daily-level h2 {
+    overflow-wrap: anywhere;
+}
+
+.page-daily .daily-level-id {
+    color: #888;
+    font-size: 0.75em;
+    font-weight: 400;
+}
+
+.page-daily .daily-rank {
+    color: #ffd700;
+    font-weight: 700;
+}
+
+.page-daily .daily-verification {
+    margin-top: 0.5rem;
+}
+
+.page-daily .daily-error {
+    color: var(--color-error);
+}
