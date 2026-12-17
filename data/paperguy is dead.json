@@ -19,6 +19,12 @@
             "link": "https://www.youtube.com/watch?v=SHGoPHXfyco",
             "percent": 100,
             "hz": "CBF"
+        },
+        {
+            "user": "evnado",
+            "link": "https://youtu.be/-xNXHGi-6us?si=cUxlK-4LqB9y7wvK",
+            "hz": 240,
+            "percent": 100
         }
     ]
 }
