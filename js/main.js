@@ -27,7 +27,7 @@ const app = Vue.createApp({
     data: () => ({ store, easterEggVisible: false }),
     methods: {
         navigateToTab(path) {
-            if (Math.random() < 1 / 1000) {
+            if (Math.random() < 1 / 500) {
                 this.easterEggVisible = true;
                 window.setTimeout(() => {
                     this.easterEggVisible = false;
