@@ -420,16 +420,16 @@ export default {
             this.editors = editors;
             if (isMainList) {
                 try {
-                    const response = await fetch("/data/_top1-history.json");
+                    const response = await fetch("/data/_top1-history.json", {
+                        cache: "no-store",
+                    });
                     if (!response.ok) {
                         throw new Error(`Could not load top #1 history (HTTP ${response.status}).`);
                     }
                     const topOneHistory = await response.json();
                     this.validateTopOneHistory(topOneHistory);
-                    if (firstPage.list[0]?.[0]?.path !== topOneHistory.current.path) {
-                        throw new Error("Top #1 history does not match the first ranked level.");
-                    }
                     this.topOneHistory = topOneHistory;
+                    clearInterval(this.topOneTimerInterval);
                     this.topOneTimerInterval = setInterval(() => {
                         this.currentTime = Date.now();
                     }, 1000);
@@ -478,6 +478,31 @@ export default {
         clearInterval(this.topOneTimerInterval);
     },
     methods: {
+    parseTopOneTimestamp(value) {
+        if (typeof value !== "string") {
+            return NaN;
+        }
+
+        const parsed = Date.parse(value);
+        if (Number.isFinite(parsed)) {
+            return parsed;
+        }
+
+        const dateMatch = value.match(/^(\d{4})-(\d{2})-(\d{1,3})(?:T|$)/);
+        if (!dateMatch) {
+            return NaN;
+        }
+
+        const year = Number(dateMatch[1]);
+        const month = Number(dateMatch[2]);
+        const day = Number(dateMatch[3]);
+        const normalized = new Date(Date.UTC(year, month - 1, day));
+        return normalized.getUTCFullYear() === year &&
+            normalized.getUTCMonth() === month - 1 &&
+            normalized.getUTCDate() === day
+            ? normalized.getTime()
+            : NaN;
+    },
     validateTopOneHistory(history) {
         if (
             !history ||
@@ -486,7 +511,7 @@ export default {
             typeof history.current.path !== "string" ||
             !history.current.path.trim() ||
             typeof history.current.since !== "string" ||
-            !Number.isFinite(Date.parse(history.current.since))
+            !Number.isFinite(this.parseTopOneTimestamp(history.current.since))
         ) {
             throw new Error("Top #1 history data is invalid.");
         }
@@ -519,7 +544,8 @@ export default {
         };
         const current = this.topOneHistory.current;
         if (current.path === path) {
-            return `#1 for ${formatDuration(this.currentTime - Date.parse(current.since))}`;
+            const since = this.parseTopOneTimestamp(current.since);
+            return `#1 for ${formatDuration(this.currentTime - since)}`;
         }
         return "";
     },
