@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "id": "f8fe4f525d151c27850e222abd4a0a3e9e73a66c:therefore blows up",
+        "type": "placed",
+        "level": "therefore blows up",
+        "from": null,
+        "to": 1,
+        "date": "2026-12-17"
+      },
+      {
+        "id": "f8fe4f525d151c27850e222abd4a0a3e9e73a66c:have we met before",
+        "type": "placed",
+        "level": "have we met before",
+        "from": null,
+        "to": 3,
+        "date": "2026-12-17"
+      },
+      {
+        "id": "f8fe4f525d151c27850e222abd4a0a3e9e73a66c:Cathedral",
+        "type": "placed",
+        "level": "Cathedral",
+        "from": null,
+        "to": 4,
+        "date": "2026-12-17"
+      },
+      {
+        "id": "f8fe4f525d151c27850e222abd4a0a3e9e73a66c:BLJs Fate",
+        "type": "placed",
+        "level": "BLJs Fate",
+        "from": null,
+        "to": 8,
+        "date": "2026-12-17"
+      },
+      {
+        "id": "f8fe4f525d151c27850e222abd4a0a3e9e73a66c:Reality Breaker",
+        "type": "placed",
+        "level": "Reality Breaker",
+        "from": null,
+        "to": 13,
+        "date": "2026-12-17"
+      },
+      {
+        "id": "f8fe4f525d151c27850e222abd4a0a3e9e73a66c:Sonic Rake",
+        "type": "placed",
+        "level": "Sonic Rake",
+        "from": null,
+        "to": 16,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  {
     "date": "2026-12-15",
     "changes": [
       {
