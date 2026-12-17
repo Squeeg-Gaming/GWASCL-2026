@@ -37,7 +37,7 @@
         <script src="https://unpkg.com/vue-router@4.0.14/dist/vue-router.global.prod.js"></script>
         <script type="module" src="/js/main.js"></script>
     </head>
-    <body id="app">
+    <body id="app" v-cloak>
         <header :class="{ dark: store.dark, 'darker': store.darker }">
             <div class="logo" style="display: flex; align-items: center; gap: 10px;">
                 <a href="https://spamchallengelist.com/">
