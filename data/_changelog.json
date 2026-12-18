@@ -41,6 +41,14 @@
         "from": null,
         "to": 2,
         "date": "2026-12-18"
+      },
+      {
+        "id": "3a9e1614c97d05393a83ad2ef0774660d139773a:wallsquiggle",
+        "type": "placed",
+        "level": "wallsquiggle",
+        "from": null,
+        "to": 320,
+        "date": "2026-12-18"
       }
     ]
   },
