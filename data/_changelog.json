@@ -25,6 +25,14 @@
         "from": null,
         "to": 729,
         "date": "2026-12-18"
+      },
+      {
+        "id": "50f344d0e56d4b127e544425deb047cc0ac5cb14:Sierpinski Triangle",
+        "type": "placed",
+        "level": "Sierpinski Triangle",
+        "from": null,
+        "to": 1,
+        "date": "2026-12-18"
       }
     ]
   },
