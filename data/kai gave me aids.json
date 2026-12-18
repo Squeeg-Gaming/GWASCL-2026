@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Alternating/59FPS",
     "records": [
+        {
+            "user": "Util",
+            "link": "",
+            "hz": "59",
+            "percent": 100
+         }
     ]
 }
