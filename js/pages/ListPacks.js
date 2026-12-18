@@ -60,7 +60,7 @@ const packDefinitions = [
     },
     {
         name: 'EFN pack',
-        levels: ['efnx2', 'efnx3', 'THE EFN GOD', 'EFN Finale'],
+        levels: ['efn', 'efnx2', 'efnx3', 'THE EFN GOD', 'EFN Finale'],
     },
     {
         name: 'CORRIDOR pack',
