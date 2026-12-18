@@ -8,5 +8,11 @@
     "percentToQualify": 100,
     "password": "Jitter/72FPS",
     "records": [
+        {
+            "user": "Util",
+            "link": "",
+            "hz": "72",
+            "percent": 100
+         }
     ]
 }
