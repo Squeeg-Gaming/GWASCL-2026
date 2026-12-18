@@ -33,6 +33,14 @@
         "from": null,
         "to": 1,
         "date": "2026-12-18"
+      },
+      {
+        "id": "3dddc7adcfdc7a3e23802b017d0bb4c23d0e3cf8:Slop 1",
+        "type": "placed",
+        "level": "Slop 1",
+        "from": null,
+        "to": 2,
+        "date": "2026-12-18"
       }
     ]
   },
