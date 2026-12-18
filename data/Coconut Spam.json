@@ -29,13 +29,19 @@
           },
         {
             "user": "SmellY",
-            "link": "no link cuz im to lazy to put it",
+            "link": "",
             "hz": 240,
             "percent": 100
         },
         {
             "user": "evnado",
             "link": "https://youtu.be/BVEf-jiR47Y",
+            "hz": 240,
+            "percent": 100
+        },
+        {
+            "user": "Util",
+            "link": "",
             "hz": 240,
             "percent": 100
         }
