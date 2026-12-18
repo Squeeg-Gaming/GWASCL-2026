@@ -25,6 +25,12 @@
             "link": "https://youtu.be/WHkLQ1L4HRg",
             "hz": 240,
             "percent": 100
+        },
+        {
+            "user": "Util",
+            "link": "",
+            "hz": 60,
+            "percent": 100
         }
     ]
 }
