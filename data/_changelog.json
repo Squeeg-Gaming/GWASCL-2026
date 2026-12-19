@@ -1,5 +1,1034 @@
 [
   {
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Seirpinski Triangle",
+        "type": "removed",
+        "level": "Seirpinski Triangle",
+        "from": 1,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Slop 1",
+        "type": "removed",
+        "level": "Slop 1",
+        "from": 2,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:therefore blows up",
+        "type": "removed",
+        "level": "therefore blows up",
+        "from": 3,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Delgados Demise",
+        "type": "removed",
+        "level": "Delgados Demise",
+        "from": 4,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:have we met before",
+        "type": "removed",
+        "level": "have we met before",
+        "from": 5,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Cathedral",
+        "type": "removed",
+        "level": "Cathedral",
+        "from": 6,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Evnando Deal Do",
+        "type": "removed",
+        "level": "Evnando Deal Do",
+        "from": 7,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Gault of Vlass",
+        "type": "removed",
+        "level": "Gault of Vlass",
+        "from": 8,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Fuel The Fire",
+        "type": "removed",
+        "level": "Fuel The Fire",
+        "from": 9,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:BLJs Fate",
+        "type": "removed",
+        "level": "BLJs Fate",
+        "from": 10,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Not like i like you",
+        "type": "removed",
+        "level": "Not like i like you",
+        "from": 11,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Triangulum",
+        "type": "removed",
+        "level": "Triangulum",
+        "from": 12,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:White Wednesday",
+        "type": "removed",
+        "level": "White Wednesday",
+        "from": 13,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Mewhendelgadocapgun",
+        "type": "removed",
+        "level": "Mewhendelgadocapgun",
+        "from": 14,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Reality Breaker",
+        "type": "removed",
+        "level": "Reality Breaker",
+        "from": 15,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:PENIS TUTORIAL",
+        "type": "removed",
+        "level": "PENIS TUTORIAL",
+        "from": 17,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Sonic Rake",
+        "type": "removed",
+        "level": "Sonic Rake",
+        "from": 18,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:angopr rogs out [LIP SPAM]",
+        "type": "removed",
+        "level": "angopr rogs out [LIP SPAM]",
+        "from": 19,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:I ALMOST LOST YOU",
+        "type": "removed",
+        "level": "I ALMOST LOST YOU",
+        "from": 20,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Vault of Glass (SmellY)",
+        "type": "removed",
+        "level": "Vault of Glass (SmellY)",
+        "from": 21,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:5t never clear",
+        "type": "removed",
+        "level": "5t never clear",
+        "from": 22,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:AP-Mars Deal Dough",
+        "type": "removed",
+        "level": "AP-Mars Deal Dough",
+        "from": 23,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:ingrown fingernails",
+        "type": "removed",
+        "level": "ingrown fingernails",
+        "from": 24,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:ShaysFall",
+        "type": "removed",
+        "level": "ShaysFall",
+        "from": 25,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Crotas End",
+        "type": "removed",
+        "level": "Crotas End",
+        "from": 26,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Artemis Rake",
+        "type": "removed",
+        "level": "Artemis Rake",
+        "from": 27,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Frozen Tears",
+        "type": "removed",
+        "level": "Frozen Tears",
+        "from": 28,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Evnado Challenge",
+        "type": "removed",
+        "level": "Evnado Challenge",
+        "from": 29,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Uranium",
+        "type": "removed",
+        "level": "Uranium",
+        "from": 30,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Tombstone",
+        "type": "removed",
+        "level": "Tombstone",
+        "from": 31,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Sonic 3D Blast",
+        "type": "removed",
+        "level": "Sonic 3D Blast",
+        "from": 32,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:FACEBRAKER",
+        "type": "removed",
+        "level": "FACEBRAKER",
+        "from": 33,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:the hate i feel",
+        "type": "removed",
+        "level": "the hate i feel",
+        "from": 34,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Evil Tower E",
+        "type": "removed",
+        "level": "Evil Tower E",
+        "from": 35,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:acropolis wave superbuff",
+        "type": "removed",
+        "level": "acropolis wave superbuff",
+        "from": 36,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Adorned",
+        "type": "removed",
+        "level": "The Adorned",
+        "from": 37,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:G R I E F",
+        "type": "removed",
+        "level": "G R I E F",
+        "from": 38,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Ohayou Sayori",
+        "type": "removed",
+        "level": "Ohayou Sayori",
+        "from": 39,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:HONESTY",
+        "type": "removed",
+        "level": "HONESTY",
+        "from": 40,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Hellcat Tink",
+        "type": "removed",
+        "level": "The Hellcat Tink",
+        "from": 41,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:SQUEEG WONT BEAT",
+        "type": "removed",
+        "level": "SQUEEG WONT BEAT",
+        "from": 42,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Q1JJA4ZLO (Jitter)",
+        "type": "removed",
+        "level": "Q1JJA4ZLO (Jitter)",
+        "from": 43,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:SUM Chal (Jitter)",
+        "type": "removed",
+        "level": "SUM Chal (Jitter)",
+        "from": 44,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:A Guardian Rises",
+        "type": "removed",
+        "level": "A Guardian Rises",
+        "from": 45,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Perfect",
+        "type": "removed",
+        "level": "Perfect",
+        "from": 46,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Filler Tutorial",
+        "type": "removed",
+        "level": "Filler Tutorial",
+        "from": 47,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Horrors",
+        "type": "removed",
+        "level": "Horrors",
+        "from": 48,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Unpatchable v2",
+        "type": "removed",
+        "level": "Unpatchable v2",
+        "from": 49,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Sams Club Membership",
+        "type": "removed",
+        "level": "Sams Club Membership",
+        "from": 50,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Palladium Tink",
+        "type": "removed",
+        "level": "The Palladium Tink",
+        "from": 51,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Goober Pepino (Jitter)",
+        "type": "removed",
+        "level": "Goober Pepino (Jitter)",
+        "from": 52,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Copsstart Chal Practice",
+        "type": "removed",
+        "level": "Copsstart Chal Practice",
+        "from": 53,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:ROOT OF ALL EVIL",
+        "type": "removed",
+        "level": "ROOT OF ALL EVIL",
+        "from": 54,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:i show speedy",
+        "type": "removed",
+        "level": "i show speedy",
+        "from": 55,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:F E A R",
+        "type": "removed",
+        "level": "F E A R",
+        "from": 56,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Bad Romance",
+        "type": "removed",
+        "level": "Bad Romance",
+        "from": 57,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:ISHOWRAKECONTROL",
+        "type": "removed",
+        "level": "ISHOWRAKECONTROL",
+        "from": 58,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:shattered fingernails",
+        "type": "removed",
+        "level": "shattered fingernails",
+        "from": 59,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Butterfly Legend",
+        "type": "removed",
+        "level": "Butterfly Legend",
+        "from": 60,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Big Kirk (jitter)",
+        "type": "removed",
+        "level": "The Big Kirk (jitter)",
+        "from": 62,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Golden The PSAT Jitter",
+        "type": "removed",
+        "level": "Golden The PSAT Jitter",
+        "from": 63,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Dark Ambition",
+        "type": "removed",
+        "level": "Dark Ambition",
+        "from": 64,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Hell Zone Copyable 2",
+        "type": "removed",
+        "level": "The Hell Zone Copyable 2",
+        "from": 65,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:the SPEEDY tink",
+        "type": "removed",
+        "level": "the SPEEDY tink",
+        "from": 69,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Shield Brothers (jitter)",
+        "type": "removed",
+        "level": "The Shield Brothers (jitter)",
+        "from": 70,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Tower of Oblivion C (Jitter)",
+        "type": "removed",
+        "level": "Tower of Oblivion C (Jitter)",
+        "from": 71,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Nessus D jitter",
+        "type": "removed",
+        "level": "Nessus D jitter",
+        "from": 72,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Unnerfed The Absolute Tink",
+        "type": "removed",
+        "level": "Unnerfed The Absolute Tink",
+        "from": 73,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:thanksgiving raking",
+        "type": "removed",
+        "level": "thanksgiving raking",
+        "from": 74,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Cosmic Raking",
+        "type": "removed",
+        "level": "Cosmic Raking",
+        "from": 75,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Intergalaxyic Raking",
+        "type": "removed",
+        "level": "Intergalaxyic Raking",
+        "from": 76,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:accept my records pls",
+        "type": "removed",
+        "level": "accept my records pls",
+        "from": 77,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Forest travel (Jitter)",
+        "type": "removed",
+        "level": "Forest travel (Jitter)",
+        "from": 78,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:KillNal",
+        "type": "removed",
+        "level": "KillNal",
+        "from": 80,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Final Perfection",
+        "type": "removed",
+        "level": "Final Perfection",
+        "from": 81,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:tel aviv method",
+        "type": "removed",
+        "level": "tel aviv method",
+        "from": 82,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Unnamed evnado",
+        "type": "removed",
+        "level": "Unnamed evnado",
+        "from": 83,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Appeal to BBC",
+        "type": "removed",
+        "level": "Appeal to BBC",
+        "from": 84,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Weird Tink",
+        "type": "removed",
+        "level": "The Weird Tink",
+        "from": 85,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:noobyguy shall conquer",
+        "type": "removed",
+        "level": "noobyguy shall conquer",
+        "from": 86,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Zircon Tink",
+        "type": "removed",
+        "level": "The Zircon Tink",
+        "from": 87,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Hooting Simulator Jitter",
+        "type": "removed",
+        "level": "Hooting Simulator Jitter",
+        "from": 88,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Black Supremacy",
+        "type": "removed",
+        "level": "Black Supremacy",
+        "from": 89,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:tower jj",
+        "type": "removed",
+        "level": "tower jj",
+        "from": 90,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Apple Cider",
+        "type": "removed",
+        "level": "Apple Cider",
+        "from": 91,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:My Confession",
+        "type": "removed",
+        "level": "My Confession",
+        "from": 92,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Q1JJA4ZLO UNCAPPED",
+        "type": "removed",
+        "level": "Q1JJA4ZLO UNCAPPED",
+        "from": 93,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Red Death",
+        "type": "removed",
+        "level": "Red Death",
+        "from": 96,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Gloomy Poopy",
+        "type": "removed",
+        "level": "Gloomy Poopy",
+        "from": 97,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Lumina",
+        "type": "removed",
+        "level": "Lumina",
+        "from": 98,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:PSYCHOTIC",
+        "type": "removed",
+        "level": "PSYCHOTIC",
+        "from": 100,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Sonder (jitter)",
+        "type": "removed",
+        "level": "Sonder (jitter)",
+        "from": 103,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:SPINNIN IN CIRCLES",
+        "type": "removed",
+        "level": "SPINNIN IN CIRCLES",
+        "from": 104,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:My Ubongo (Jitter)",
+        "type": "removed",
+        "level": "My Ubongo (Jitter)",
+        "from": 105,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:lucas clear",
+        "type": "removed",
+        "level": "lucas clear",
+        "from": 106,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:the king of cp",
+        "type": "removed",
+        "level": "the king of cp",
+        "from": 107,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:the king of 93 (jitter)",
+        "type": "removed",
+        "level": "the king of 93 (jitter)",
+        "from": 108,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:vphogn69 sucks",
+        "type": "removed",
+        "level": "vphogn69 sucks",
+        "from": 109,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Needles Chal Bots (Jitter)",
+        "type": "removed",
+        "level": "Needles Chal Bots (Jitter)",
+        "from": 114,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:fresh cut jitter",
+        "type": "removed",
+        "level": "fresh cut jitter",
+        "from": 116,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:not hard r jitter",
+        "type": "removed",
+        "level": "not hard r jitter",
+        "from": 117,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:broken fingernails",
+        "type": "removed",
+        "level": "broken fingernails",
+        "from": 118,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:smelly 67 tutorial",
+        "type": "removed",
+        "level": "smelly 67 tutorial",
+        "from": 123,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:cp tutorial",
+        "type": "removed",
+        "level": "cp tutorial",
+        "from": 124,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Obsidian Tink",
+        "type": "removed",
+        "level": "The Obsidian Tink",
+        "from": 125,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Nightmare",
+        "type": "removed",
+        "level": "Nightmare",
+        "from": 129,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:PaulaGPe Chal",
+        "type": "removed",
+        "level": "PaulaGPe Chal",
+        "from": 130,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Sum Chal",
+        "type": "removed",
+        "level": "Sum Chal",
+        "from": 132,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Easy For Look",
+        "type": "removed",
+        "level": "Easy For Look",
+        "from": 133,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Haunted Scary Rake",
+        "type": "removed",
+        "level": "Haunted Scary Rake",
+        "from": 134,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Z",
+        "type": "removed",
+        "level": "Z",
+        "from": 135,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:RydeR ExAM",
+        "type": "removed",
+        "level": "RydeR ExAM",
+        "from": 137,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Util Shall Conquer",
+        "type": "removed",
+        "level": "Util Shall Conquer",
+        "from": 138,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:spiderman",
+        "type": "removed",
+        "level": "spiderman",
+        "from": 142,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:El overtappo (Unnerfed)",
+        "type": "removed",
+        "level": "El overtappo (Unnerfed)",
+        "from": 145,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Tower C Unleashed",
+        "type": "removed",
+        "level": "Tower C Unleashed",
+        "from": 146,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:happy holidays",
+        "type": "removed",
+        "level": "happy holidays",
+        "from": 147,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Tower C Megabuff Purgatory",
+        "type": "removed",
+        "level": "Tower C Megabuff Purgatory",
+        "from": 148,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:The Dark Tink (Altjitter)",
+        "type": "removed",
+        "level": "The Dark Tink (Altjitter)",
+        "from": 150,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Je Never Clear 2",
+        "type": "removed",
+        "level": "Je Never Clear 2",
+        "from": 151,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Guns",
+        "type": "removed",
+        "level": "Guns",
+        "from": 153,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:i murk cash monkey",
+        "type": "removed",
+        "level": "i murk cash monkey",
+        "from": 163,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:radiant jitter",
+        "type": "removed",
+        "level": "radiant jitter",
+        "from": 164,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Everything",
+        "type": "removed",
+        "level": "Everything",
+        "from": 165,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:Infection Insanity",
+        "type": "removed",
+        "level": "Infection Insanity",
+        "from": 166,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:i really hate you",
+        "type": "removed",
+        "level": "i really hate you",
+        "from": 187,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:MonkeyDX82",
+        "type": "removed",
+        "level": "MonkeyDX82",
+        "from": 188,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "62fa113e84a75ae2994aafb4b68e406c99512128:MonkeyDX78",
+        "type": "removed",
+        "level": "MonkeyDX78",
+        "from": 201,
+        "to": null,
+        "date": "2026-12-19"
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "changes": [
       {
