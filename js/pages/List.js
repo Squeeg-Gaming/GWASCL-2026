@@ -483,25 +483,45 @@ export default {
             return NaN;
         }
 
-        const parsed = Date.parse(value);
-        if (Number.isFinite(parsed)) {
-            return parsed;
-        }
-
-        const dateMatch = value.match(/^(\d{4})-(\d{2})-(\d{1,3})(?:T|$)/);
-        if (!dateMatch) {
+        const match = value.match(
+            /^(\d{4})-(\d{2})-(\d{1,3})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?(Z|([+-])(\d{2}):(\d{2}))?)?$/
+        );
+        if (!match) {
             return NaN;
         }
 
-        const year = Number(dateMatch[1]);
-        const month = Number(dateMatch[2]);
-        const day = Number(dateMatch[3]);
-        const normalized = new Date(Date.UTC(year, month - 1, day));
-        return normalized.getUTCFullYear() === year &&
-            normalized.getUTCMonth() === month - 1 &&
-            normalized.getUTCDate() === day
-            ? normalized.getTime()
-            : NaN;
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const hour = match[4] === undefined ? 0 : Number(match[4]);
+        const minute = match[5] === undefined ? 0 : Number(match[5]);
+        const second = match[6] === undefined ? 0 : Number(match[6]);
+        const millisecond = match[7] === undefined ? 0 : Number(match[7].padEnd(3, "0"));
+        const normalized = new Date(Date.UTC(year, month - 1, day, hour, minute, second, millisecond));
+
+        if (
+            normalized.getUTCFullYear() !== year ||
+            normalized.getUTCMonth() !== month - 1 ||
+            normalized.getUTCDate() !== day ||
+            hour > 23 ||
+            minute > 59 ||
+            second > 59
+        ) {
+            return NaN;
+        }
+
+        let timestamp = normalized.getTime();
+        if (match[8] && match[8] !== "Z") {
+            const offsetHours = Number(match[10]);
+            const offsetMinutes = Number(match[11]);
+            if (offsetHours > 23 || offsetMinutes > 59) {
+                return NaN;
+            }
+            const offset = (offsetHours * 60 + offsetMinutes) * 60 * 1000;
+            timestamp += match[9] === "+" ? -offset : offset;
+        }
+
+        return timestamp;
     },
     validateTopOneHistory(history) {
         if (
