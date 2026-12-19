@@ -1025,6 +1025,150 @@
         "from": 201,
         "to": null,
         "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:Haunted Pepino",
+        "type": "moved",
+        "level": "Haunted Pepino",
+        "from": 4,
+        "to": 2,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:cherimoya uncapped",
+        "type": "moved",
+        "level": "cherimoya uncapped",
+        "from": 6,
+        "to": 4,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:Unnerfed KYS CORRIDOR",
+        "type": "moved",
+        "level": "Unnerfed KYS CORRIDOR",
+        "from": 10,
+        "to": 9,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:The Absolute Abyss",
+        "type": "removed",
+        "level": "The Absolute Abyss",
+        "from": 12,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:THESPEEDICRAVE",
+        "type": "removed",
+        "level": "THESPEEDICRAVE",
+        "from": 13,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:I AM SHAZAM",
+        "type": "removed",
+        "level": "I AM SHAZAM",
+        "from": 14,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:the siva war (LIP)",
+        "type": "removed",
+        "level": "the siva war (LIP)",
+        "from": 15,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:I AM CLAM",
+        "type": "removed",
+        "level": "I AM CLAM",
+        "from": 17,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:Crescent Jitter",
+        "type": "removed",
+        "level": "Crescent Jitter",
+        "from": 19,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:CBF LEAK",
+        "type": "removed",
+        "level": "CBF LEAK",
+        "from": 20,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:Da Gooberest Pepino",
+        "type": "moved",
+        "level": "Da Gooberest Pepino",
+        "from": 24,
+        "to": 11,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:Blue Noah Superbuff",
+        "type": "removed",
+        "level": "Blue Noah Superbuff",
+        "from": 26,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:The Immortal Tink",
+        "type": "removed",
+        "level": "The Immortal Tink",
+        "from": 39,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:Tower E Squared",
+        "type": "removed",
+        "level": "Tower E Squared",
+        "from": 40,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:Tower E",
+        "type": "removed",
+        "level": "Tower E",
+        "from": 41,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:The Final Pepino",
+        "type": "moved",
+        "level": "The Final Pepino",
+        "from": 48,
+        "to": 10,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:tower c cubed",
+        "type": "removed",
+        "level": "tower c cubed",
+        "from": 52,
+        "to": null,
+        "date": "2026-12-19"
+      },
+      {
+        "id": "8b99171c76227370a0b89a779e9739e887f34ab5:AltJitterForBridger",
+        "type": "removed",
+        "level": "AltJitterForBridger",
+        "from": 73,
+        "to": null,
+        "date": "2026-12-19"
       }
     ]
   },
