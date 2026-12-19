@@ -6,11 +6,6 @@
     },
     {
         "role": "owner",
-        "name": "Squeeg",
-        "link": "https://www.youtube.com/channel/UCCkIsVA7hh8epa3Tf4xT9GA"
-     },
-    {
-        "role": "owner",
         "name": "Delgado_Yeet_404",
         "link": "https://www.youtube.com/@Gangsterdino716"
       },
@@ -48,6 +43,11 @@
         "role": "owner",
         "name": "BLJ_Broken",
         "link": "https://www.youtube.com/@BLJBroken/"
+     },
+    {
+        "role": "admin",
+        "name": "Squeeg",
+        "link": "https://www.youtube.com/channel/UCCkIsVA7hh8epa3Tf4xT9GA"
      },
     {
         "role": "admin",
