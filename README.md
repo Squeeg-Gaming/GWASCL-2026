@@ -4,4 +4,4 @@ but its over.
 
 -cm78
 
-Goodbye GWA, you may rest in peace.
+67 poopy goodbye GWA.
