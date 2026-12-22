@@ -1,7 +1,3 @@
-i didn't want to believe it.
+cashmonkey just cant get enough of sm little girls 😭
 
-but its over.
-
--cm78
-
-67 poopy goodbye GWA.
+leave rose alone you bum
